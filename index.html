@@ -39,6 +39,17 @@ header.top .mute{color:#7a4a5e}
 .hero{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;margin-top:14px}
 .ring{width:110px;height:110px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--sun) calc(var(--p)*1%),rgba(255,255,255,.55) 0)}
 .ring div{width:84px;height:84px;border-radius:50%;background:var(--red);display:grid;place-items:center;text-align:center;font:800 24px/1 Archivo,sans-serif}
+.flame::before{content:"";display:inline-block;width:.8em;height:.95em;margin-right:4px;vertical-align:-2px;background:#ff8a3d;-webkit-mask:var(--fl) center/contain no-repeat;mask:var(--fl) center/contain no-repeat}
+:root{--fl:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 30'%3E%3Cpath d='M12 0c1 6 9 9 9 18a9 9 0 0 1-18 0c0-5 3-7 4-11 1 3 3 4 3 4S9 6 12 0z'/%3E%3C/svg%3E")}
+.flame.off::before{background:#b9a7b0}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:16px;max-width:460px}
+.week div{text-align:center;font-size:12px;font-weight:600}
+.week i{display:grid;place-items:center;width:34px;height:34px;margin:4px auto 0;border-radius:50%;background:rgba(255,255,255,.6);font-style:normal}
+.week i.ok{background:#ff8a3d;color:#fff}.week i.part{background:#ffd9bf}.week i.today{outline:2px solid var(--on)}
+.toast{position:fixed;left:50%;top:18px;transform:translateX(-50%);background:var(--card);border:2px solid var(--red);border-radius:16px;padding:14px 18px;z-index:20;box-shadow:0 10px 30px rgba(0,0,0,.18);font-weight:700;text-align:center;max-width:90vw}
+.toast small{display:block;font-weight:500;color:var(--mute)}
+.xpf{position:fixed;right:18px;bottom:96px;background:var(--sun);color:#3a2a00;font-weight:800;border-radius:999px;padding:6px 12px;z-index:20}
+@media(prefers-reduced-motion:no-preference){.toast{animation:pop .35s ease}.xpf{animation:up 1s ease forwards}@keyframes pop{from{transform:translate(-50%,-20px);opacity:0}}@keyframes up{to{transform:translateY(-40px);opacity:0}}}
 .ring small{display:block;font:500 12px Inter,sans-serif;margin-top:3px}
 .stats{display:flex;gap:18px;flex-wrap:wrap;margin-top:10px}
 .stats b{font:800 26px Archivo,sans-serif;display:block}
@@ -103,11 +114,12 @@ body.pl{padding-bottom:min(70vh,520px)}
 <header class="top"><div class="wrap">
   <div class="row" style="justify-content:space-between"><span class="mute" id="today">Hoje</span><span class="mute" id="sync">Salvo neste aparelho</span></div>
   <div class="hero">
-    <div class="ring" id="ring" style="--p:0"><div><span id="ringN">0/0</span><small>de hoje</small></div></div>
+    <div class="ring" id="ring" style="--p:0"><div><span id="ringN">0</span><small id="ringS">de 50 XP</small></div></div>
     <div><h1 id="hello">Meu inglês</h1>
-      <div class="stats"><div><b id="stStreak">0</b><span class="mute">dias seguidos</span></div><div><b id="stDue">0</b><span class="mute">cartões para revisar</span></div><div><b id="stPhase">1</b><span class="mute">fase atual</span></div></div>
+      <div class="stats"><div><b id="stStreak" class="flame">0</b><span class="mute">dias seguidos</span></div><div><b id="stXp">0</b><span class="mute" id="stLvl">XP · nível 1</span></div><div><b id="stDue">0</b><span class="mute">cartões para revisar</span></div></div>
     </div>
   </div>
+  <div class="week" id="week"></div>
 </div></header>
 
 <main class="wrap">
@@ -185,6 +197,9 @@ body.pl{padding-bottom:min(70vh,520px)}
 </section>
 
 <section class="view" id="v-plano">
+  <h2>Meta diária</h2>
+  <div class="card"><p class="mute small">Como no Duolingo: cada passo feito vale 10 XP, cada cartão vale 1 a 3 XP, gravar vale 10 XP. Bata a meta todo dia para manter o foguinho.</p>
+  <div class="seg" id="goalSeg"></div></div>
   <h2>As 4 fases</h2>
   <div id="phases" class="grid"></div>
   <h2>Rotina da semana</h2>
@@ -291,7 +306,8 @@ const SCENES=[
  {id:'pivot',sr:'Friends',t:'"Pivot!"',ep:'T5 E16',ph:1,q:'Friends pivot scene',why:'Falas curtas, ironia, gonna'},
  {id:'pick-me',sr:"Grey's Anatomy",t:'"Pick me, choose me, love me"',ep:'T2 E5',ph:1,q:"Grey's Anatomy pick me choose me love me",why:'Pausas, ênfase e emoção'},
  {id:'house-lies',sr:'House',t:'"Everybody lies"',ep:'várias',ph:1,q:'House everybody lies',why:'Acento em EV-ery-body'},
- {id:'reacher-1',sr:'Reacher',t:'Cena curta a escolher',ep:'T1',ph:1,q:'Reacher season 1 best scenes',why:'Frases curtas e diretas (sugestão)'},
+ {id:'reacher-1',sr:'Reacher',t:'Prisão na lanchonete',ep:'T1 E1',ph:1,q:'Reacher season 1 episode 1 diner arrest scene',why:'Frases curtas e diretas de polícia'},
+ {id:'house-lupus',sr:'House',t:'"It\'s never lupus"',ep:'várias',ph:1,q:'House it\'s never lupus compilation',why:'Piada recorrente, vocabulário de diagnóstico'},
  {id:'house-ddx',sr:'House',t:'Diagnóstico diferencial em equipe',ep:'qualquer',ph:2,q:'House differential diagnosis scene',why:'Diálogo rápido para shadowing (sugestão)'},
  {id:'pitt-1',sr:'The Pitt',t:'Passagem de plantão',ep:'T1 E1',ph:3,q:'The Pitt episode 1 shift change scene',why:'Ritmo real de pronto-socorro (sugestão)'}
 ];
@@ -318,7 +334,22 @@ const CARDS=[
  ['l2g','Her or me.','Ela ou eu.','Lição 2 · Pick me'],
  ['l2h',"I'm sure she's really great.",'Tenho certeza que ela é ótima.','Lição 2 · Pick me'],
  ['l2i','the last piece of cake','o último pedaço de bolo','Lição 2 · Pick me'],
- ['l2j','Everybody makes mistakes.','Todo mundo erra.','Lição 2 · House']
+ ['l2j','Everybody makes mistakes.','Todo mundo erra.','Lição 2 · House'],
+
+ ['l3a',"I'm making my way home.",'Estou voltando para casa.','Lição 3 · A Thousand Miles'],
+ ['l3b',"I'm walking fast.",'Estou andando rápido.','Lição 3 · A Thousand Miles'],
+ ['l3c','I miss you.','Sinto sua falta.','Lição 3 · A Thousand Miles'],
+ ['l3d','If I could, I would see you tonight.','Se eu pudesse, eu te veria hoje à noite.','Lição 3 · A Thousand Miles'],
+ ['l3e',"It's never lupus.",'Nunca é lúpus.','Lição 3 · House'],
+ ['l3f',"Let's run some tests.",'Vamos fazer uns exames.','Lição 3 · House'],
+ ['l3g',"What's the diagnosis?",'Qual é o diagnóstico?','Lição 3 · House'],
+ ['l4a','Tell me why.','Me diga por quê.','Lição 4 · I Want It That Way'],
+ ['l4b','I never wanna hear you say that.','Nunca quero ouvir você dizer isso.','Lição 4 · I Want It That Way'],
+ ['l4c','I want it that way.','Quero desse jeito.','Lição 4 · I Want It That Way'],
+ ['l4d',"It's nothing but trouble.",'Isso não é nada além de problema.','Lição 4 · I Want It That Way'],
+ ['l4e',"You're under arrest.",'Você está preso.','Lição 4 · Reacher'],
+ ['l4f','I want a lawyer.','Quero um advogado.','Lição 4 · Reacher'],
+ ['l4g','Where were you last night?','Onde você estava ontem à noite?','Lição 4 · Reacher']
 ].map(([id,en,pt,src])=>({id,en,pt,src}));
 
 const LESSONS=[
@@ -347,6 +378,24 @@ const LESSONS=[
   links:[["I don't feel like doing anything",'ai-dôun-fíl-laik-dúin-éni-thin','-ing vira -in na fala rápida'],['I just wanna lay in my bed','ai-djâs-uána-lêi-in-mai-béd','want to vira wanna; T de just some'],['picking up my phone','pí-kin-âp-mai-fôun','picking cola no up'],['leave a message','lí-va-méssidj','V cola no a'],["'cause today",'kóz-tudêi','because encurta para \'cause'],['I love you','ai-LÂV-iu','acento no verbo, you fraco']],
   speak:'Grave 1 minuto contando um dia em que você não estava a fim de fazer nada, ou uma escolha difícil. Use 4 chunks da lição.',checks:['Falei wanna e don\'t feel like sem travar','Liguei picking up e leave a','Fiz pausa e ênfase como a Meredith']}
 ];
+LESSONS.push(
+ {id:'l3',title:'Lição 3',sub:"A Thousand Miles + \"It's never lupus\" de House",song:'thousand',scene:'house-lupus',songLinks:3,cards:['l3a','l3b','l3c','l3d','l3e','l3f','l3g'],
+  intro:'A música narra o que a pessoa está fazendo agora (making my way, walking fast): é o jeito de contar o presente em inglês. Em House, o vocabulário de hospital que se repete em Grey\'s e The Pitt.',
+  parts:[
+   {h:'Parte 1: A Thousand Miles (20 min)',steps:['Escuta livre (3 min): anote o que pegou.','Escuta com letra (4 min): circule as palavras terminadas em -ing.','Padrões de som (5 min): tabela abaixo, 3 vezes cada.','Marque o refrão no tocador e cante junto 5 vezes.','Grave o refrão e compare.']},
+   {h:'Parte 2: House (15 min)',steps:['Assista à compilação de "It\'s never lupus" com legenda em inglês.','Anote 3 doenças ou exames que aparecerem.','Shadowing: repita as falas do House com o tom irônico dele.','Crie 3 frases com Let\'s run some ___.']}
+  ],
+  links:[['making my way','mêi-kin-mai-uêi','-ing cola na palavra seguinte'],['walking fast','uó-kin-fést','o L de walk é mudo'],['I miss you','ai-mí-shu','S + Y vira "sh"'],["It's never lupus",'its-NÉ-vâr-LÚ-pâs','força em NEV e LU']],
+  speak:'Grave 1 minuto contando o que você está fazendo hoje, como numa narração: I\'m walking…, I\'m making… Use 4 chunks.',checks:['Usei o -ing para contar o agora','Falei I miss you com o som de "sh"','Usei uma frase de hospital']},
+ {id:'l4',title:'Lição 4',sub:'I Want It That Way + Reacher na lanchonete',song:'that-way',scene:'reacher-1',songLinks:3,cards:['l4a','l4b','l4c','l4d','l4e','l4f','l4g'],
+  intro:'A música é cheia de perguntas e negações informais, do jeito que nativos falam. Em Reacher, frases curtas e secas de polícia: ótimas para imitar o tom.',
+  parts:[
+   {h:'Parte 1: I Want It That Way (20 min)',steps:['Escuta livre (3 min).','Escuta com letra (4 min): marque as perguntas com why.','Padrões de som (5 min): tabela abaixo.','Marque o refrão e cante junto 5 vezes.','Cante sem letra e grave.']},
+   {h:'Parte 2: Reacher (15 min)',steps:['Assista à cena da prisão na lanchonete com legenda em inglês.','Confira na legenda quais frases da lista abaixo aparecem.','Shadowing: fale como o Reacher, calmo e curto.','Grave 3 falas.']}
+  ],
+  links:[['Tell me why','té-lmi-uái','o L cola no me'],["ain't nothin' but",'êin-nâ-thin-bâ',"ain't é informal; -ing vira -in'"],['I want it that way','ai-uón-ni-dhét-uêi','o T some antes de vogal'],["You're under arrest",'iór-ân-dâ-râ-rést','palavras coladas pela vogal']],
+  speak:'Grave 1 minuto como se fosse um interrogatório: faça 3 perguntas (Where were you…?) e responda. Use 4 chunks.',checks:['Fiz perguntas com where e why','Falei want it ligado','Imitei o tom calmo do Reacher']}
+);
 const REV=[[1,'Dia 2: cantar o refrão sem letra e falar os chunks em voz alta'],[3,'Dia 4: rever a cena só com áudio e repetir as falas'],[6,'Dia 7: gravar de novo a fala final e comparar'],[13,'Dia 14: usar 3 chunks numa conversa ou mensagem real']];
 const ROUTINE=[['Seg a sex','Revisão de cartões (10 min)','Cartões com áudio, no ônibus ou no café'],['Seg, qua, sex','Cena da semana (20 min)','Assistir, transcrever o que ouvir, shadowing 5 vezes'],['Ter, qui','Música da semana (20 min)','Os 4 passos e anotar 3 padrões'],['Seg a sex','Escuta passiva (livre)','Playlist ou podcast em inglês no trânsito ou em casa'],['Sábado','Imersão (1h)','1 episódio com legenda em inglês + áudio de 2 min resumindo'],['Domingo','Leitura e revisão (30 min)','10 páginas de livro graduado + caderno de padrões']];
 const ABC_LIST='PLxJY3neuatlrhpLKDWOYQgQ3XPBWV-D_K';
@@ -393,12 +442,24 @@ function grade(id,g){
   const t=today();let s=Object.assign({b:0,first:t},S.cards[id]||{});
   if(g===0)s.b=1;else if(g===1)s.b=Math.max(1,s.b);else s.b=Math.min(6,s.b+1);
   s.due=addDays(t,g===0?1:INTERVALS[s.b]);s.last=t;
-  S.cards[id]=s;mark('revisao',true,true);save('cards');
+  S.cards[id]=s;addXp(g===2?3:1);mark('revisao',true,true);save('cards');
 }
 
 /* ---------- dias e tarefas ---------- */
 function dayDoc(){const t=today();S.days[t]??={};return S.days[t]}
-function mark(key,val,silent){dayDoc()[key]=val;save('days');if(!silent)render()}
+const XP_TASK=10;
+function goal(){return P().goal||50}
+function xpOf(d){return (S.days[d]&&S.days[d].xp)||0}
+function totalXp(){return Object.values(S.days).reduce((t,d)=>t+(d.xp||0),0)}
+function level(x){return Math.floor(Math.sqrt(x/40))+1}
+function toast(t,sub){const el=document.createElement('div');el.className='toast';el.innerHTML=esc(t)+(sub?`<small>${esc(sub)}</small>`:'');document.body.appendChild(el);setTimeout(()=>el.remove(),3200)}
+function addXp(n){
+  const dd=dayDoc(),before=dd.xp||0,lv0=level(totalXp());dd.xp=Math.max(0,before+n);save('days');
+  if(n>0){const f=document.createElement('div');f.className='xpf';f.textContent='+'+n+' XP';document.body.appendChild(f);setTimeout(()=>f.remove(),1100)}
+  if(before<goal()&&dd.xp>=goal())setTimeout(()=>toast('Meta do dia batida!',streak()+' dias seguidos. Volte amanhã para manter o foguinho.'),400);
+  else if(level(totalXp())>lv0)toast('Subiu para o nível '+level(totalXp())+'!','');
+}
+function mark(key,val,silent){const dd=dayDoc();const was=!!dd[key];dd[key]=val;if(!was&&val)addXp(XP_TASK);else if(was&&!val)addXp(-XP_TASK);save('days');if(!silent)render()}
 function curSong(){return SONGS.find(s=>P().songs[s.id]===1)||SONGS.find(s=>!P().songs[s.id])}
 function curScene(){return SCENES.find(s=>(P().scenes[s.id]?.lv)===1)||SCENES.find(s=>!P().scenes[s.id]?.lv)}
 function isLastSunday(d){const x=new Date(d);x.setDate(x.getDate()+7);return d.getDay()===0&&x.getMonth()!==d.getMonth()}
@@ -415,13 +476,14 @@ function tasksFor(){
   if(w===0){out.push({k:'leitura',t:'Leitura e revisão (30 min)',s:'10 páginas de livro graduado + caderno de padrões',go:'#plano'});
     out.push({k:'revisao',t:'Revisar cartões',s:dueN+' cartões esperando',go:'#revisar'})}
   if(w===0&&isLastSunday(d))out.push({k:'teste',t:'Mini-teste do mês (20 min)',s:'Escuta, fala, leitura e cartões',go:'#plano'});
+  {const lb=P().lastBackup;if(!lb||diffDays(lb,today())>=7)out.push({k:'backup',t:'Guardar cópia do progresso (1 min)',s:'Para não perder sua sequência se trocar de celular',go:'#plano'})}
   const t=today();
   for(const L of LESSONS){const st=P().lessonStart[L.id];if(!st)continue;
     for(const [n,txt] of REV){if(addDays(st,n)===t)out.push({k:'rev-'+L.id+'-'+n,t:L.title+': '+txt.split(':')[0],s:txt.split(': ')[1],go:'#licoes',lesson:L.id})}}
   return out;
 }
 function streak(){
-  let n=0,d=today();const has=x=>S.days[x]&&Object.values(S.days[x]).some(Boolean);
+  let n=0,d=today();const has=x=>xpOf(x)>0||(S.days[x]&&Object.entries(S.days[x]).some(([k,v])=>k!=='xp'&&v));
   if(!has(d))d=addDays(d,-1);
   while(has(d)){n++;d=addDays(d,-1)}return n;
 }
@@ -456,6 +518,7 @@ function detail(t){
   if(t.k==='passiva')return `<p>Deixe sua playlist tocando enquanto faz outra coisa. Não precisa prestar atenção: é para o ouvido se acostumar.</p><a class="tag y" href="${t.href}">Abrir playlist no Spotify</a>`;
   if(t.k==='imersao')return `<p>Assista a 1 episódio inteiro com legenda em inglês. Depois grave 2 minutos contando o que aconteceu.</p><button class="p" data-go="#gravar">Ir para Gravar</button>`;
   if(t.k==='leitura')return `<p>Leia 10 páginas de um livro graduado e releia seu caderno de padrões.</p><button class="g" data-go="#plano">Abrir caderno</button>`;
+  if(t.k==='backup')return `<p>Toque em "Copiar meu progresso" na aba Plano e mande o texto para você mesma no WhatsApp. Se trocar de celular, é só colar.</p><button class="p" data-go="#plano">Ir para Plano</button>`;
   if(t.k==='teste')return `<p>Faça os 4 testes e anote os números.</p><button class="p" data-go="#plano">Fazer o mini-teste</button>`;
   return `<p>${esc(t.s)}</p><button class="g" data-go="${t.go}" ${t.lesson?`data-lesson="${t.lesson}"`:''}>Abrir a lição</button>`;
 }
@@ -464,9 +527,12 @@ function render(){
   $('#today').textContent=d.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});
   const h=d.getHours();$('#hello').textContent=(h<12?'Bom dia':h<18?'Boa tarde':'Boa noite')+', Rayssa';
   const tasks=tasksFor(),dd=dayDoc();const done=tasks.filter(t=>dd[t.k]).length;
-  $('#ring').style.setProperty('--p',tasks.length?Math.round(done/tasks.length*100):0);
-  $('#ringN').textContent=done+'/'+tasks.length;
-  $('#stStreak').textContent=streak();$('#stDue').textContent=dueList().length;$('#stPhase').textContent=P().phase+' · '+PHASES[P().phase-1].name;
+  const xp=xpOf(today()),g=goal();
+  $('#ring').style.setProperty('--p',Math.min(100,Math.round(xp/g*100)));
+  $('#ringN').textContent=xp;$('#ringS').textContent='de '+g+' XP';
+  const stv=streak();$('#stStreak').textContent=stv;$('#stStreak').classList.toggle('off',!xpOf(today()));
+  const tx=totalXp();$('#stXp').textContent=tx;$('#stLvl').textContent='XP · nível '+level(tx);
+  {const t0=today(),dow=(new Date().getDay()+6)%7;let h='';for(let i=0;i<7;i++){const dd2=addDays(t0,i-dow),x=xpOf(dd2);h+=`<div>${['S','T','Q','Q','S','S','D'][i]}<i class="${x>=g?'ok':x>0?'part':''} ${dd2===t0?'today':''}">${x>=g?'✓':''}</i></div>`}$('#week').innerHTML=h}$('#stDue').textContent=dueList().length;
   const first=tasks.findIndex(t=>!dd[t.k]);
   $('#tasks').innerHTML=tasks.map((t,i)=>`<div class="task2 ${dd[t.k]?'done':''}"><button class="chk ${dd[t.k]?'on':''}" data-task="${t.k}" aria-label="Marcar ${esc(t.t)} como feito">${dd[t.k]?'✓':''}</button><details ${i===first?'open':''}><summary><span class="n">PASSO ${i+1}</span><div class="tt" style="font-weight:600">${esc(t.t)}</div><div class="mute small">${esc(t.s)}</div></summary><div class="det">${detail(t)}</div></details></div>`).join('')||'<p class="mute">Nada para hoje.</p>';
   $('#howBox').classList.toggle('hide',!!P().howHidden);
@@ -486,7 +552,7 @@ function renderLessons(){
   const L=LESSONS.find(x=>x.id===openLesson);if(!L){$('#lesson').innerHTML='<p class="mute" style="margin-top:16px">Toque numa lição para abrir os passos.</p>';return}
   const song=SONGS.find(s=>s.id===L.song),scene=SCENES.find(s=>s.id===L.scene),st=P().lessonStart[L.id];
   let h=`<div class="card" style="margin-top:16px"><h2 style="margin-top:0">${esc(L.title)}: ${esc(L.sub)}</h2><p>${esc(L.intro)}</p>
-  ${songBtns(song)}<div class="row" style="margin-top:8px"><a class="tag y" href="${yt(scene.q)}">Cena no YouTube</a><a class="tag k" href="${L.doc}">Lição completa em texto</a></div>
+  ${songBtns(song)}<div class="row" style="margin-top:8px"><a class="tag y" href="${yt(scene.q)}">Cena no YouTube</a>${L.doc?`<a class="tag k" href="${L.doc}">Lição completa em texto</a>`:''}</div>
   <p class="mute small">${st?'Começou em '+st.split('-').reverse().join('/')+'. As revisões dos dias 2, 4, 7 e 14 aparecem sozinhas em Hoje.':''}</p>
   ${st?'':`<button class="p" data-start="${L.id}">Começar esta lição hoje</button>`}`;
   L.parts.forEach((p,pi)=>{h+=`<h3>${esc(p.h)}</h3><ul class="steps">`+p.steps.map((s,i)=>{const k=L.id+':'+pi+':'+i,on=P().steps[k];return `<li><button class="chk ${on?'on':''}" data-step="${k}" aria-label="Passo feito">${on?'✓':''}</button><span style="padding-top:10px;${on?'color:var(--mute)':''}">${esc(s)}</span></li>`}).join('')+'</ul>'});
@@ -518,7 +584,8 @@ function renderRepertoire(){
   $('#songs').innerHTML=`<p class="mute">Meta da fase 1: 12 músicas cantadas sem letra. Você está em <b>${sung}</b>. Só uma música por vez fica em "Estudando": ela vira a música da semana.</p><div class="bar y"><i style="width:${Math.min(100,sung/12*100)}%"></i></div>`+[1,2,3].map(ph=>`<h3>${ph===3?'Fases 3 e 4':'Fase '+ph}: ${ph===1?'lentas e claras':ph===2?'rápidas, palavras emendadas':'rap e fala corrida'}</h3><div class="card" style="padding:0 14px">`+SONGS.filter(s=>s.ph===ph).map(s=>{const lv=P().songs[s.id]||0;return `<div class="song"><div><b>${esc(s.t)}</b> <span class="mute small">${esc(s.a)}</span>${s.why?`<div class="small mute">${esc(s.why)}</div>`:''}<div class="row" style="margin-top:4px;gap:6px">${VID('s',s.id)?`<button class="p" style="min-height:32px;padding:2px 10px;font-size:13px" data-yplay="s:${s.id}">▶ Tocar</button>`:`<button class="g" style="min-height:32px;padding:2px 10px;font-size:13px" data-setyt="s:${s.id}" data-q="${esc(s.t+' '+s.a+' lyrics')}">Escolher vídeo</button>`}<a class="tag y" href="${sp(s.t+' '+s.a)}">Spotify</a><a class="tag k" href="${yt(s.t+' '+s.a+' lyrics')}">Letra</a></div></div><div class="lv" role="group" aria-label="Nível">${LV.map((l,i)=>`<button class="${lv===i?'on':''}" data-song="${s.id}" data-lv="${i}" title="${l}">${['Fila','Estudo','Letra','De cor'][i]}</button>`).join('')}</div></div>`}).join('')+'</div>').join('');
   $('#scenes').innerHTML=`<p class="mute">Cada cena: 5 passadas e shadowing. Anote quanto entendeu sem legenda na primeira vez e depois de treinar.</p>`+SCENES.map(s=>{const v=P().scenes[s.id]||{};return `<div class="card" style="margin-bottom:10px"><div class="row" style="justify-content:space-between"><div><span class="tag">Fase ${s.ph}</span> <b>${esc(s.sr)}</b> · ${esc(s.t)} <span class="mute small">${esc(s.ep)}</span><div class="small mute">${esc(s.why)}</div></div></div>${vidBtns('c',s.id,s.q)}<div class="row" style="margin-top:10px"><div class="lv">${SC_LV.map((l,i)=>`<button class="${(v.lv||0)===i?'on':''}" data-scene="${s.id}" data-lv="${i}">${l}</button>`).join('')}</div><label class="row small" style="gap:6px">Entendi<input style="width:84px" type="number" min="0" max="100" inputmode="numeric" data-pct="${s.id}" value="${v.pct??''}">%</label></div></div>`}).join('');
 }
-function renderPlan(){
+function renderGoal(){const G=[[30,'Leve'],[50,'Normal'],[80,'Puxado'],[120,'Intenso']];$('#goalSeg').innerHTML=G.map(([v,l])=>`<button class="${goal()===v?'on':''}" data-goal="${v}">${l}<br><small>${v} XP</small></button>`).join('')}
+function renderPlan(){renderGoal();
   const cur=P().phase,sung=SONGS.filter(s=>P().songs[s.id]===3).length,learned=Object.values(S.cards).filter(s=>s.b>=4).length;
   const listen=Math.max(0,...Object.values(P().scenes).map(v=>+v.pct||0),...Object.values(S.tests).map(t=>+t.listen||0));
   $('#phases').innerHTML=PHASES.map(p=>{const on=p.n===cur;const bars=[['Músicas de cor',sung,p.target.songs],['Cartões aprendidos',learned,p.target.cards],['Melhor escuta %',listen,p.target.listen]];
@@ -572,7 +639,7 @@ const idb=new Promise(res=>{try{const q=indexedDB.open('meu-ingles',1);q.onupgra
 async function idbPut(k,blob){const d=await idb;if(!d)return;d.transaction('recs','readwrite').objectStore('recs').put(blob,k)}
 async function idbLoad(){const d=await idb;if(!d)return;const keys=await new Promise(r=>{const q=d.transaction('recs').objectStore('recs').getAllKeys();q.onsuccess=()=>r(q.result)});for(const k of keys){const b=await new Promise(r=>{const q=d.transaction('recs').objectStore('recs').get(k);q.onsuccess=()=>r(q.result)});if(b)localUrls[k]=URL.createObjectURL(b)}renderRecs()}
 idbLoad();
-async function saveRec(blob){const k='r_'+Date.now();localUrls[k]=URL.createObjectURL(blob);S.recs[k]={label:phrase(),at:new Date().toISOString()};mark(new Date().getDay()===6?'imersao':'gravou',true,true);await idbPut(k,blob);saveLocal();render()}
+async function saveRec(blob){const k='r_'+Date.now();localUrls[k]=URL.createObjectURL(blob);S.recs[k]={label:phrase(),at:new Date().toISOString()};addXp(10);mark(new Date().getDay()===6?'imersao':'gravou',true,true);await idbPut(k,blob);saveLocal();render()}
 $('#btnRec').addEventListener('click',async()=>{
   if(mr&&mr.state==='recording'){mr.stop();return}
   if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){$('#recFile').click();return}
@@ -596,6 +663,7 @@ setPrompt();
 document.addEventListener('click',e=>{
   const b=e.target.closest('button,a');if(!b)return;const ds=b.dataset;
   if(ds.abc){if(P().abc[ds.abc])delete P().abc[ds.abc];else P().abc[ds.abc]=today();save('prog');render();return}
+  if(ds.goal){P().goal=+ds.goal;save('prog');render();return}
   if(ds.seg){const i=ds.seg.indexOf('|');playSeg(ds.seg.slice(0,i),ds.seg.slice(i+1));return}
   if(ds.yplay){const [k,i]=ds.yplay.split(':');ytplay(k,i);return}
   if(ds.setyt){setYt(ds.setyt,ds.q);return}
@@ -621,7 +689,7 @@ document.addEventListener('change',e=>{
 });
 $('#ncAdd').addEventListener('click',()=>{const en=$('#ncEn').value.trim(),pt=$('#ncPt').value.trim();if(!en||!pt)return;const id='m'+Date.now();S.mycards[id]={id,en,pt,src:$('#ncSrc').value.trim()||'Meu cartão'};['#ncEn','#ncPt','#ncSrc'].forEach(s=>$(s).value='');save('mycards');render()});
 $('#tSave').addEventListener('click',()=>{const learned=Object.values(S.cards).filter(s=>s.b>=4).length;S.tests[today()]={listen:+$('#tListen').value||0,stuck:+$('#tStuck').value||0,read:+$('#tRead').value||0,cards:learned};mark('teste',true,true);save('tests');render()});
-$('#pAdd').addEventListener('click',()=>{const p=$('#pPat').value.trim();if(!p)return;S.notes['n'+Date.now()]={p,e:$('#pEx').value.trim()};$('#pPat').value='';$('#pEx').value='';save('notes');render()});
+$('#pAdd').addEventListener('click',()=>{const p=$('#pPat').value.trim();if(!p)return;S.notes['n'+Date.now()]={p,e:$('#pEx').value.trim()};addXp(3);$('#pPat').value='';$('#pEx').value='';save('notes');render()});
 let ytP=null,ytReady=false,pending=null,loopA=null,loopB=null,segPending=null;
 const fmt=x=>Math.floor(x/60)+':'+pad(Math.floor(x%60));
 window.onYouTubeIframeAPIReady=()=>{ytReady=true;if(pending)ytplay(...pending)};
@@ -642,7 +710,7 @@ setInterval(()=>{if(ytP&&ytP.getCurrentTime&&loopA!=null&&loopB!=null&&ytP.getCu
 const cur=()=>ytP&&ytP.getCurrentTime?ytP.getCurrentTime():0;
 $('#plA').addEventListener('click',()=>{loopA=cur();loopB=null;$('#plLoop').textContent='Início em '+fmt(loopA)+'. Agora toque "Fim do trecho".'});
 $('#plB').addEventListener('click',()=>{if(loopA==null||cur()<=loopA)return;loopB=cur();ytP.seekTo(loopA,true);$('#plLoop').textContent='Repetindo '+fmt(loopA)+' a '+fmt(loopB)+(segPending?'. Ficou certo? Toque em Salvar.':'');if(segPending){$('#plSaveBtn').textContent='Salvar como "'+segPending.label+'"';$('#plSave').classList.remove('hide')}});
-$('#plSaveBtn').addEventListener('click',()=>{if(!segPending||loopA==null||loopB==null)return;P().seg[segPending.song+'|'+segPending.label]={a:loopA,b:loopB};save('prog');$('#plSave').classList.add('hide');$('#plLoop').textContent='Salvo! Agora o botão de "'+segPending.label+'" toca só essa parte.';render()});
+$('#plSaveBtn').addEventListener('click',()=>{if(!segPending||loopA==null||loopB==null)return;P().seg[segPending.song+'|'+segPending.label]={a:loopA,b:loopB};save('prog');addXp(5);$('#plSave').classList.add('hide');$('#plLoop').textContent='Salvo! Agora o botão de "'+segPending.label+'" toca só essa parte.';render()});
 function playSeg(song,label){const s=SONGS.find(x=>x.id===song);segPending={song,label};const key='s:'+song;if(!VID('s',song)){setYt(key,s.t+' '+s.a+' lyrics');return}const g=P().seg[song+'|'+label];ytplay('s',song,Object.assign({label},g||{}));segPending={song,label}}
 $('#plX').addEventListener('click',()=>{loopA=loopB=null;$('#plLoop').textContent='Tocando inteiro'});
 $('#plClose').addEventListener('click',()=>{ytP?.pauseVideo?.();$('#player').classList.add('hide');document.body.classList.remove('pl')});
@@ -652,7 +720,7 @@ function setYt(key,q){
   if(q)window.open(yt(q),'_blank');
   setTimeout(()=>{const u=prompt('Cole aqui o link do vídeo do YouTube:');if(!u)return;const id=ytId(u);if(!id){alert('Não reconheci esse link. Copie pelo botão Compartilhar do YouTube.');return}P().yt[key]=id;save('prog');render();const [k,i]=key.split(':');ytplay(k,i)},q?400:0);
 }
-$('#bkCopy').addEventListener('click',async()=>{const txt='MEUINGLES:'+btoa(unescape(encodeURIComponent(JSON.stringify({...S,recs:{}}))));try{await navigator.clipboard.writeText(txt);$('#bkMsg').textContent='Copiado! Cole no WhatsApp e abra no outro aparelho.'}catch(e){prompt('Copie este texto:',txt)}});
+$('#bkCopy').addEventListener('click',async()=>{const txt='MEUINGLES:'+btoa(unescape(encodeURIComponent(JSON.stringify({...S,recs:{}}))));P().lastBackup=today();save('prog');try{await navigator.clipboard.writeText(txt);$('#bkMsg').textContent='Copiado! Cole no WhatsApp e abra no outro aparelho.'}catch(e){prompt('Copie este texto:',txt)}});
 $('#bkPaste').addEventListener('click',()=>{const t=prompt('Cole o texto do progresso:');if(!t||!t.startsWith('MEUINGLES:'))return;try{const x=JSON.parse(decodeURIComponent(escape(atob(t.slice(10)))));const recs=S.recs;S=Object.assign(S,x,{recs});saveLocal();render();$('#bkMsg').textContent='Progresso carregado.'}catch(e){$('#bkMsg').textContent='Não consegui ler esse texto.'}});
 $('#howHide').addEventListener('click',()=>{P().howHidden=true;save('prog');render()});
 addEventListener('hashchange',()=>{route();window.scrollTo(0,0)});
