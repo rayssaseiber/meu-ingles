@@ -191,7 +191,7 @@ body.pl{padding-bottom:min(70vh,520px)}
 
 <section class="view" id="v-repertorio">
   <h2>Repertório</h2>
-  <div class="seg" role="tablist"><button id="segS" class="on">Músicas</button><button id="segC">Cenas</button></div>
+  <div class="seg hide" role="tablist"><button id="segS" class="on">Músicas</button><button id="segC">Cenas</button></div>
   <div id="songs" style="margin-top:12px"></div>
   <div id="scenes" class="hide" style="margin-top:12px"></div>
 </section>
@@ -261,10 +261,10 @@ const sp=q=>'https://open.spotify.com/search/'+encodeURIComponent(q);
 
 /* ---------- conteúdo ---------- */
 const PHASES=[
- {n:1,name:'Reativar',m:'Meses 1 a 3',focus:'Ouvido e frases prontas',mat:"Músicas lentas, Grey's Anatomy (narração da Meredith) e Reacher (frases curtas)",goals:['12 músicas cantadas sem letra','600 cartões aprendidos','Entender 50% de uma cena nova sem legenda'],target:{songs:12,cards:600,listen:50}},
- {n:2,name:'Imitar',m:'Meses 4 a 6',focus:'Shadowing e pronúncia',mat:'House (diálogo rápido e irônico) e vídeos de medicina no YouTube',goals:['Shadowing de 2 min sem pausar','1.200 cartões','1 livro graduado B1 lido'],target:{songs:23,cards:1200,listen:65}},
- {n:3,name:'Falar',m:'Meses 7 a 9',focus:'Montar frases próprias',mat:'The Pitt (ritmo de pronto-socorro) e conversa semanal com tutor ou parceiro',goals:['Conversa de 10 min sem voltar ao português','Episódio inteiro com legenda em inglês entendendo 80%'],target:{songs:29,cards:1600,listen:80}},
- {n:4,name:'Fluir',m:'Meses 10 a 12',focus:'Velocidade e leitura longa',mat:'Filmes sem legenda, podcasts nativos, livros originais curtos',goals:['Conversa de 20 min','1 filme já conhecido sem legenda','1 livro original lido'],target:{songs:29,cards:2000,listen:90}}
+ {n:1,name:'Reativar',m:'Meses 1 a 3',focus:'Ouvido e frases prontas',mat:"Músicas lentas da sua playlist + curso ABC Fluent Nível 0",goals:['12 músicas cantadas sem letra','600 cartões aprendidos','Entender 50% de um vídeo novo sem legenda'],target:{songs:12,cards:600,listen:50}},
+ {n:2,name:'Imitar',m:'Meses 4 a 6',focus:'Shadowing e pronúncia',mat:'Músicas mais rápidas + próximo nível do ABC Fluent',goals:['Shadowing de 2 min sem pausar','1.200 cartões','1 livro graduado B1 lido'],target:{songs:23,cards:1200,listen:65}},
+ {n:3,name:'Falar',m:'Meses 7 a 9',focus:'Montar frases próprias',mat:'Rap e fala rápida + conversa semanal com tutor ou parceiro',goals:['Conversa de 10 min sem voltar ao português','Episódio inteiro com legenda em inglês entendendo 80%'],target:{songs:29,cards:1600,listen:80}},
+ {n:4,name:'Fluir',m:'Meses 10 a 12',focus:'Velocidade e leitura longa',mat:'Filmes já conhecidos e podcasts sem legenda, livros curtos',goals:['Conversa de 20 min','1 filme já conhecido sem legenda','1 livro original lido'],target:{songs:29,cards:2000,listen:90}}
 ];
 const SONGS=[
  ['if-boy','If I Were a Boy','Beyoncé',1,'If I were…, I would… (hipóteses)'],
@@ -396,7 +396,9 @@ LESSONS.push(
   links:[['Tell me why','té-lmi-uái','o L cola no me'],["ain't nothin' but",'êin-nâ-thin-bâ',"ain't é informal; -ing vira -in'"],['I want it that way','ai-uón-ni-dhét-uêi','o T some antes de vogal'],["You're under arrest",'iór-ân-dâ-râ-rést','palavras coladas pela vogal']],
   speak:'Grave 1 minuto como se fosse um interrogatório: faça 3 perguntas (Where were you…?) e responda. Use 4 chunks.',checks:['Fiz perguntas com where e why','Falei want it ligado','Imitei o tom calmo do Reacher']}
 );
-const REV=[[1,'Dia 2: cantar o refrão sem letra e falar os chunks em voz alta'],[3,'Dia 4: rever a cena só com áudio e repetir as falas'],[6,'Dia 7: gravar de novo a fala final e comparar'],[13,'Dia 14: usar 3 chunks numa conversa ou mensagem real']];
+// Cenas de séries removidas a pedido (15/12): ficam só as músicas e o ABC Fluent
+LESSONS.forEach(L=>{const sg=SONGS.find(x=>x.id===L.song);L.sub=sg.t+' · '+sg.a;L.parts=L.parts.filter(p=>!/Parte 2|Bônus|Cena|Plano da semana/.test(p.h));L.links=L.links.slice(0,L.songLinks||0);L.checks=L.checks.filter(c=>!/Meredith|Reacher|hospital/.test(c));L.intro=L.intro.split(/(?<=\.)\s+/).filter(x=>!/cena|House|Reacher|Bônus|Grey/i.test(x)).join(' ')});
+const REV=[[1,'Dia 2: cantar o refrão sem letra e falar os chunks em voz alta'],[3,'Dia 4: tocar só o refrão 5 vezes e cantar junto'],[6,'Dia 7: gravar de novo a fala final e comparar'],[13,'Dia 14: usar 3 chunks numa conversa ou mensagem real']];
 const ROUTINE=[['Seg a sex','Revisão de cartões (10 min)','Cartões com áudio, no ônibus ou no café'],['Seg, qua, sex','Cena da semana (20 min)','Assistir, transcrever o que ouvir, shadowing 5 vezes'],['Ter, qui','Música da semana (20 min)','Os 4 passos e anotar 3 padrões'],['Seg a sex','Escuta passiva (livre)','Playlist ou podcast em inglês no trânsito ou em casa'],['Sábado','Imersão (1h)','1 episódio com legenda em inglês + áudio de 2 min resumindo'],['Domingo','Leitura e revisão (30 min)','10 páginas de livro graduado + caderno de padrões']];
 const ABC_LIST='PLxJY3neuatlrhpLKDWOYQgQ3XPBWV-D_K';
 const ABC=[['tvyaEsXdOsU','Como estudar inglês no ABC Fluent'],['RdXnrtmsQdc','Teste do nível 0'],['S45kHeWnT0M','Aula 1'],['fVZhgNAXMd0','Aula 2'],['H2xHm2I5Yio','Aula 3'],['f24DVDiPMBo','Aula 4'],['2PYmecv1xGQ','Aula 5'],['eOiczWs-Frc','Quiz 1'],['OklTFx1BYI0','Aula 6 (parte 1)'],['AbxIGa_Ejys','Aula 6 (parte 2)'],['4ghiPnE9JTs','Aula 7'],['1iNvdV8eta8','Aula 8'],['DIJor081MUM','Resumo das aulas 1 a 8'],['aqnsyepv9H0','Quiz 2'],['rsY2Pzic9AY','Aula 9 (parte 1)'],['FPm8HrWEx1A','Aula 9 (parte 2)'],['NPC825DRYyM','Aula 10'],['PAHdby3qRdE','Perguntas e respostas'],['w97alP1Mtfs','Musiquinhas para treinar'],['PxclcjGlw7I','7 maneiras de sair do inglês básico']].map(([id,t])=>({id,t}));
@@ -467,7 +469,7 @@ function tasksFor(){
   const d=new Date(),w=d.getDay(),out=[];const song=curSong(),scene=curScene();
   const dueN=dueList().length;
   if(w>=1&&w<=5)out.push({k:'revisao',t:'Revisar cartões (10 min)',s:dueN?dueN+' cartões esperando':'Nada pendente, ótimo',go:'#revisar'});
-  if(w===1||w===3||w===5)out.push({k:'cena',t:'Cena da semana (20 min)',s:scene?scene.sr+': '+scene.t:'Escolha uma cena',go:'#repertorio'});
+  if(false)out.push({k:'cena',t:'Cena da semana (20 min)',s:scene?scene.sr+': '+scene.t:'Escolha uma cena',go:'#repertorio'});
   if(w===2||w===4)out.push({k:'musica',t:'Música da semana (20 min)',s:song?song.t+(song.a?' · '+song.a:''):'Escolha uma música',go:'#repertorio'});
   const nx=ABC.find(v=>!P().abc[v.id]);
   if(w>=1&&w<=5&&nx)out.push({k:'abc',t:'Aula em vídeo ABC Fluent (10 min)',s:nx.t,vid:nx.id});
@@ -540,7 +542,7 @@ function render(){
   const lessonNow=LESSONS.find(L=>P().lessonStart[L.id]&&lessonPct(L)<100)||LESSONS.find(L=>!P().lessonStart[L.id]);
   $('#now').innerHTML=[
     song?`<div class="card"><span class="tag">Música da semana</span><h3>${esc(song.t)}</h3><p class="mute small">${esc(song.a)} ${song.why?'· '+esc(song.why):''}</p><div class="row"><a class="tag y" href="${sp(song.t+' '+song.a)}">Spotify</a><a class="tag k" href="${yt(song.t+' '+song.a+' lyrics')}">Letra no YouTube</a></div></div>`:'',
-    scene?`<div class="card"><span class="tag">Cena da semana</span><h3>${esc(scene.sr)}: ${esc(scene.t)}</h3><p class="mute small">${esc(scene.ep)} · ${esc(scene.why)}</p><a class="tag y" href="${yt(scene.q)}">Buscar no YouTube</a></div>`:'',
+    false?`<div class="card"><span class="tag">Cena da semana</span><h3>${esc(scene.sr)}: ${esc(scene.t)}</h3><p class="mute small">${esc(scene.ep)} · ${esc(scene.why)}</p><a class="tag y" href="${yt(scene.q)}">Buscar no YouTube</a></div>`:'',
     lessonNow?`<div class="card"><span class="tag">Lição</span><h3>${esc(lessonNow.title)}</h3><p class="mute small">${esc(lessonNow.sub)}</p><div class="bar"><i style="width:${lessonPct(lessonNow)}%"></i></div><button class="g" style="margin-top:10px" data-go="#licoes" data-lesson="${lessonNow.id}">Continuar</button></div>`:''
   ].join('');
   renderLessons();renderAbc();renderFlash();renderAllCards();renderRepertoire();renderPlan();renderRecs();renderPhraseOptions();
@@ -552,7 +554,7 @@ function renderLessons(){
   const L=LESSONS.find(x=>x.id===openLesson);if(!L){$('#lesson').innerHTML='<p class="mute" style="margin-top:16px">Toque numa lição para abrir os passos.</p>';return}
   const song=SONGS.find(s=>s.id===L.song),scene=SCENES.find(s=>s.id===L.scene),st=P().lessonStart[L.id];
   let h=`<div class="card" style="margin-top:16px"><h2 style="margin-top:0">${esc(L.title)}: ${esc(L.sub)}</h2><p>${esc(L.intro)}</p>
-  ${songBtns(song)}<div class="row" style="margin-top:8px"><a class="tag y" href="${yt(scene.q)}">Cena no YouTube</a>${L.doc?`<a class="tag k" href="${L.doc}">Lição completa em texto</a>`:''}</div>
+  ${songBtns(song)}<div class="row" style="margin-top:8px">${L.doc?`<a class="tag k" href="${L.doc}">Lição completa em texto</a>`:''}</div>
   <p class="mute small">${st?'Começou em '+st.split('-').reverse().join('/')+'. As revisões dos dias 2, 4, 7 e 14 aparecem sozinhas em Hoje.':''}</p>
   ${st?'':`<button class="p" data-start="${L.id}">Começar esta lição hoje</button>`}`;
   L.parts.forEach((p,pi)=>{h+=`<h3>${esc(p.h)}</h3><ul class="steps">`+p.steps.map((s,i)=>{const k=L.id+':'+pi+':'+i,on=P().steps[k];return `<li><button class="chk ${on?'on':''}" data-step="${k}" aria-label="Passo feito">${on?'✓':''}</button><span style="padding-top:10px;${on?'color:var(--mute)':''}">${esc(s)}</span></li>`}).join('')+'</ul>'});
@@ -587,8 +589,8 @@ function renderRepertoire(){
 function renderGoal(){const G=[[30,'Leve'],[50,'Normal'],[80,'Puxado'],[120,'Intenso']];$('#goalSeg').innerHTML=G.map(([v,l])=>`<button class="${goal()===v?'on':''}" data-goal="${v}">${l}<br><small>${v} XP</small></button>`).join('')}
 function renderPlan(){renderGoal();
   const cur=P().phase,sung=SONGS.filter(s=>P().songs[s.id]===3).length,learned=Object.values(S.cards).filter(s=>s.b>=4).length;
-  const listen=Math.max(0,...Object.values(P().scenes).map(v=>+v.pct||0),...Object.values(S.tests).map(t=>+t.listen||0));
-  $('#phases').innerHTML=PHASES.map(p=>{const on=p.n===cur;const bars=[['Músicas de cor',sung,p.target.songs],['Cartões aprendidos',learned,p.target.cards],['Melhor escuta %',listen,p.target.listen]];
+  const listen=Math.max(0,...Object.values(S.tests).map(t=>+t.listen||0));
+  $('#phases').innerHTML=PHASES.map(p=>{const on=p.n===cur;const bars=[['Músicas de cor',sung,p.target.songs],['Cartões aprendidos',learned,p.target.cards],['Escuta no mini-teste %',listen,p.target.listen]];
     return `<div class="card" style="${on?'border:2px solid var(--red)':''}"><span class="tag ${on?'':'k'}">${esc(p.m)}</span><h3>${p.n}. ${esc(p.name)}</h3><p class="small"><b>${esc(p.focus)}.</b> ${esc(p.mat)}</p><ul class="small" style="padding-left:18px">${p.goals.map(g=>`<li>${esc(g)}</li>`).join('')}</ul>${on?bars.map(([l,v,t])=>`<div class="small row" style="justify-content:space-between"><span>${l}</span><b>${v}/${t}</b></div><div class="bar" style="margin-bottom:6px"><i style="width:${Math.min(100,v/t*100)}%"></i></div>`).join(''):`<button class="g" data-phase="${p.n}">Estou nesta fase</button>`}</div>`}).join('');
   $('#routine').innerHTML=ROUTINE.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('');
   $('#tCards').textContent='Cartões aprendidos agora: '+learned;
