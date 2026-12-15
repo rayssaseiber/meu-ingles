@@ -102,6 +102,8 @@ details summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;alig
 .bigplay{width:96px;height:96px;border-radius:50%;font-size:36px;padding:0;margin:14px auto;display:grid;place-items:center;background:var(--pk);border-color:#e893b5;color:var(--on)}
 .dots{display:flex;gap:8px;justify-content:center;margin:6px 0}.dots i{width:14px;height:14px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--ok)}
 .steps4{display:flex;gap:6px;justify-content:center;margin:14px 0 2px}.steps4 span{font-size:12px;font-weight:900;padding:4px 10px;border-radius:99px;background:var(--line);color:var(--mute)}.steps4 span.on{background:var(--pk);color:var(--on)}.steps4 span.ok{background:var(--ok);color:#fff}
+.explain{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px;margin:8px 0;font-weight:600;font-size:15px;text-align:left}
+.errbtn{width:100%;margin:12px 0 0}
 .w-ok{color:var(--okd);font-weight:900}.w-no{color:var(--bad);font-weight:900;text-decoration:underline}
 audio{width:100%;height:40px;margin-top:6px}
 @media(prefers-reduced-motion:no-preference){.toast{animation:pop .35s ease}@keyframes pop{from{transform:translate(-50%,-20px);opacity:0}}}
@@ -132,6 +134,7 @@ audio{width:100%;height:40px;margin-top:6px}
 <section class="view" id="v-eu">
   <h2 style="margin:22px 0 14px">Eu</h2>
   <div class="card stat"><div><b id="eStreak">0</b><span class="mute small">dias seguidos</span></div><div><b id="eXp">0</b><span class="mute small">XP total</span></div><div><b id="eLvl">1</b><span class="mute small">nível</span></div></div>
+  <h3 style="margin:22px 0 8px">Meus erros</h3><div id="errBox"></div>
   <h3 style="margin:22px 0 8px">Meta diária</h3>
   <div class="row" id="goalSel"></div>
   <h3 style="margin:22px 0 8px">Voz modelo</h3>
@@ -157,7 +160,7 @@ audio{width:100%;height:40px;margin-top:6px}
 <div id="act" class="hide">
   <div class="bar"><button class="x" id="actX" aria-label="Sair">✕</button><div class="prog"><i id="actProg" style="width:0"></i></div></div>
   <div id="actBody"></div>
-  <div id="actFoot"><div class="fb hide" id="actFb"></div><button class="p" id="actNext">Continuar</button></div>
+  <div id="actFoot"><div class="fb hide" id="actFb"></div><div id="actExp" class="hide"></div><button class="p" id="actNext">Continuar</button></div>
 </div>
 <input type="file" id="recFile" accept="audio/*" capture class="hide">
 
@@ -339,6 +342,30 @@ const EXTRA={
   read:"The police officer looks at the man. \"Where were you last night?\" he asks. The man says nothing. Then he says: \"I want a lawyer.\" The officer smiles: \"You're under arrest.\"",gloss:'looks at = olha para · asks = pergunta · smiles = sorri'}
 };
 
+/* ---------- explicação de cada pergunta do quiz ---------- */
+const EXPL={
+ sem1:[
+  '"If I were" é o jeito de imaginar algo que não é real: "se eu fosse". "Eu era" seria "I was", e "se eu sou" seria "If I am". Quando é hipótese, o inglês usa were, mesmo com I.',
+  'Depois de "If I…", para imaginar algo que não é verdade, usamos were: "If I were a doctor" (se eu fosse médica). "If I am" seria uma condição real, e "be" não se usa sozinho aqui.',
+  '"I would" se junta e vira "I\'d" (sóa "aid"). "I\'ll" é "I will" (vou) e "I\'m" é "I am" (eu sou/estou). Dica: would quase sempre vem com "se" (if) por perto.'],
+ l1:[
+  '"Count on" é uma expressão: contar com alguém, confiar. Não é contar números. Por isso "You can count on me" é "pode contar comigo".',
+  '"I\'ll" é "I will", que fala do futuro: vou estar. "Eu estava" seria "I was", e "fique lá" seria "Stay there".',
+  '"Supposed to" quer dizer "deveria, é o esperado". Sempre com -d no final: supposed. Na fala o -d quase some ("su-pôus-tu"), por isso é fácil errar.'],
+ l2:[
+  '"Feel like" + verbo com -ing é "estar a fim de". "I don\'t feel like cooking" é "não estou a fim de cozinhar". Não fala de saber nem de gostar.',
+  '"Want to" junta e vira "wanna". "Gonna" vem de "going to" (vou) e "gotta" vem de "got to" (tenho que).',
+  '"Pick up" com telefone é atender. Com coisas é pegar do chão ou buscar alguém. O contrário, desligar, é "hang up".'],
+ l3:[
+  '"Make my way" é ir avançando até um lugar. "I\'m making my way home" é "estou voltando para casa", não construir.',
+  'O s de miss se junta com o y de you e vira um som de "x": "mí-shu". É uma das ligações mais comuns: "bless you" soa "blé-shu".',
+  'Em inglês você "run a test" (faz, roda um exame). É uma combinação fixa, como "make a decision". "Make some tests" soa estranho para o nativo.'],
+ l4:[
+  '"Tell me" é "me diga, me conte" e "why" é "por quê". "Diga a ele" seria "tell him", e "por que não?" seria "why not?".',
+  'O t de want se junta com o i de it e quase some: "uón-nit". Depois "that way" sai rápido: "dhét-uêi". A melodia da música mostra bem essa ligação.',
+  '"Were" é o passado de "are" com you: "where were you" é "onde você estava". "Last night" é ontem à noite. "Tonight" seria hoje à noite.']
+};
+
 
 /* ---------- estado ---------- */
 const LKEY='meu-ingles-v1';
@@ -393,8 +420,9 @@ function renderHome(){
   const t0=today(),dow=(new Date().getDay()+6)%7;let wk='';for(let i=0;i<7;i++){const d=addDays(t0,i-dow),x=xpOf(d);wk+=`<div>${['S','T','Q','Q','S','S','D'][i]}<i class="${x>=g?'ok':x>0?'part':''} ${d===t0?'t':''}">${x>=g?'✓':''}</i></div>`}$('#week').innerHTML=wk;
   const ns=nodes();const first=ns.findIndex(n=>!n.done);
   $('#path').innerHTML=ns.map((n,i)=>`<button class="node ${n.done?'done':''} ${i%4===1?'l1':i%4===3?'r1':''}" data-node="${n.k}" ${n.lesson?`data-lesson="${n.lesson}"`:''}>${i===first?'<span class="go">COMEÇAR</span>':''}<span class="b"><svg viewBox="0 0 24 24">${n.done?'<path d="M5 12l5 5 9-10"/>':IC[n.ic]}</svg></span><span class="l">${esc(n.l)}</span><span class="s">${esc(n.s)}</span></button>`).join('');
-  const all=ns.length&&first<0;
+  const all=ns.length&&first<0;const ne=Object.keys(errs()).length;
   $('#extra').innerHTML=all?`<div class="donebox"><h2>Tudo feito hoje!</h2><p class="mute">Quer treinar mais um pouco?</p><div class="row" style="justify-content:center">${curLesson()?'<button class="p" data-extra="licao">Próxima lição</button>':''}${nextAbc()?'<button data-extra="abc">Mais uma aula</button>':''}</div></div>`:'';
+  $('#extra').innerHTML+=ne?`<div style="text-align:center;margin:10px 0 20px"><button data-errs="1">Rever meus erros (${ne})</button><p class="mute small">Quando quiser. Cada erro sai da lista depois de acertar 2 vezes.</p></div>`:'';
 }
 
 /* ---------- motor de atividade (um passo por tela) ---------- */
@@ -404,7 +432,7 @@ function closeAct(){killYt();A=null;$('#act').classList.add('hide');document.bod
 function showStep(){
   killYt();const st=A.steps[A.i];
   $('#actProg').style.width=(A.i/A.steps.length*100)+'%';
-  $('#actFoot').className='';$('#actFb').classList.add('hide');
+  $('#actFoot').className='';$('#actFb').classList.add('hide');$('#actExp').classList.add('hide');$('#actExp').innerHTML='';
   $('#actBody').innerHTML=st.html();$('#actBody').scrollTop=0;
   const nb=$('#actNext');nb.textContent=st.next||'Continuar';nb.className='p';nb.disabled=false;nb.classList.toggle('hide',!!st.noNext);
   st.after&&st.after();
@@ -503,14 +531,35 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-shplay],[d
   else if('shcheck' in d)shCheck();
 },true);
 
+/* ---------- quiz e erros ---------- */
+function errs(){return P().errs??={}}
+function quizStep(it,fromErr){const ord=it.opts.map((t,i)=>({t,i})).sort((a,b)=>(a.t.length*7+a.i*3)%5-(b.t.length*7+b.i*3)%5);
+  return {next:'Verificar',html:()=>`<div class="kicker">${fromErr?'REVENDO UM ERRO':'QUIZ'}</div><h2>${esc(it.q)}</h2>${ord.map(o=>`<button class="opt" data-opt="${o.i}">${esc(o.t)}</button>`).join('')}`,
+   onNext:()=>{const sel=document.querySelector('.opt.sel');if(!sel)return false;if(A.checked){A.checked=false;return true}A.checked=true;const ok=+sel.dataset.opt===it.c;
+    document.querySelectorAll('.opt').forEach(b=>{b.disabled=true;if(+b.dataset.opt===it.c)b.classList.add('good')});
+    const E=errs();
+    if(ok){addXp(fromErr?3:1);if(fromErr&&E[it.key]){E[it.key].ok=(E[it.key].ok||0)+1;if(E[it.key].ok>=2)delete E[it.key]}}
+    else{sel.classList.add('badc');E[it.key]=Object.assign({},it,{ok:0,when:today(),miss:(E[it.key]?.miss||0)+1,mine:it.opts[+sel.dataset.opt]})}
+    save();
+    $('#actFoot').className=ok?'right':'wrong';
+    $('#actFb').innerHTML=ok?(fromErr&&!E[it.key]?'Isso aí! Esse erro saiu da sua lista.':'Isso aí!'):`✕ Incorreto<br><span style="font-weight:700">Resposta correta: ${esc(it.opts[it.c])}</span>`;$('#actFb').classList.remove('hide');
+    if(!ok&&it.exp){$('#actExp').innerHTML=`<button class="errbtn" data-explain>Explique meu erro</button>`;$('#actExp').classList.remove('hide')}
+    $('#actNext').textContent='Continuar';return false}}}
+function explainNow(){const st=A&&A.steps[A.i];const key=Object.keys(errs()).find(k=>errs()[k].q===$('#actBody h2')?.textContent);const it=errs()[key];if(!it)return;
+  $('#actExp').innerHTML=`<div class="explain"><div class="mute small">Você respondeu: <b>${esc(it.mine)}</b></div><p style="margin:6px 0 0">${esc(it.exp)}</p></div>`}
+function actErrors(){const list=Object.values(errs()).sort((a,b)=>a.when<b.when?-1:1).slice(0,8);if(!list.length){toast('Nenhum erro guardado','Continue assim!');return}
+  openAct(list.map(it=>it.card?cardStep(CARDS.concat(Object.values(S.mycards||{})).find(c=>c.id===it.card),true):quizStep(it,true)),()=>{const n=Object.keys(errs()).length;endScreen('Erros revisados!',5,n?`Ainda tem ${n} na lista. Cada um sai depois de acertar 2 vezes.`:'Sua lista de erros está vazia!');addXp(5)})}
+
 /* ---------- atividades ---------- */
 function actCards(){
   const list=dueList().slice(0,10);if(!list.length){toast('Nenhum cartão para hoje');return}
   let shown=false;
-  const steps=list.map(c=>({noNext:true,html:()=>`<div class="kicker">Como se diz em inglês?</div><div class="flip"><p class="big">${esc(c.pt)}</p><div id="ans" class="hide"><p class="big" style="color:var(--pkd)">${esc(c.en)}</p><div class="row" style="justify-content:center">${sayBtns(c.en)}</div></div><p class="mute small" id="hint">Fale em voz alta e depois toque em Mostrar.</p></div>
-    <div id="gbtn" class="hide"><p class="mute small" style="text-align:center">Você lembrou?</p><div class="row" style="justify-content:center"><button data-grade="0" data-id="${c.id}">Não</button><button data-grade="1" data-id="${c.id}">Mais ou menos</button><button class="ok" data-grade="2" data-id="${c.id}">Sim</button></div></div>
-    <button class="p" id="showAns" style="width:100%;margin-top:14px">Mostrar</button>`}));
+  const steps=list.map(c=>cardStep(c));
   openAct(steps,()=>{dayDoc().revisao=true;addXp(5);save();endScreen('Revisão feita!',5+list.length,'Os cartões voltam no dia certo para você não esquecer.')});
+}
+function cardStep(c,fromErr){if(!c)return {html:()=>'<p>Cartão removido.</p>'};return {noNext:true,html:()=>`<div class="kicker">Como se diz em inglês?</div><div class="flip"><p class="big">${esc(c.pt)}</p><div id="ans" class="hide"><p class="big" style="color:var(--pkd)">${esc(c.en)}</p><div class="row" style="justify-content:center">${sayBtns(c.en)}</div></div><p class="mute small" id="hint">Fale em voz alta e depois toque em Mostrar.</p></div>
+    <div id="gbtn" class="hide"><p class="mute small" style="text-align:center">Você lembrou?</p><div class="row" style="justify-content:center"><button data-grade="0" data-id="${c.id}" ${fromErr?'data-fromerr="1"':''}>Não</button><button data-grade="1" data-id="${c.id}" ${fromErr?'data-fromerr="1"':''}>Mais ou menos</button><button class="ok" data-grade="2" data-id="${c.id}" ${fromErr?'data-fromerr="1"':''}>Sim</button></div></div>
+    <button class="p" id="showAns" style="width:100%;margin-top:14px">Mostrar</button>`}
 }
 function actAbc(){
   const v=nextAbc();if(!v)return;
@@ -528,10 +577,7 @@ function lessonSteps(L,quick){
   steps.push({html:()=>`<div class="kicker">REFRÃO</div><h2>Cante junto com o refrão</h2><p class="mute">Repita 5 vezes. Na última, tente sem olhar a letra.</p>${videoBlock(song,'Refrão')}`,after:()=>mountFor(song,'Refrão')});
   cards.slice(0,3).forEach(c=>steps.push(shadowStep({kicker:'SHADOWING · FRASE DO DIA A DIA',en:c.en,pt:c.pt})));
   if(!quick){
-    (X.quiz||[]).forEach(q=>{const ord=q[1].map((t,i)=>({t,i})).sort((a,b)=>(a.t.length*7+a.i*3)%5-(b.t.length*7+b.i*3)%5);
-      steps.push({noNext:false,next:'Verificar',html:()=>`<div class="kicker">QUIZ</div><h2>${esc(q[0])}</h2>${ord.map(o=>`<button class="opt" data-opt="${o.i}">${esc(o.t)}</button>`).join('')}`,
-        onNext:()=>{const sel=document.querySelector('.opt.sel');if(!sel)return false;if(A.checked){A.checked=false;return true}A.checked=true;const ok=+sel.dataset.opt===q[2];document.querySelectorAll('.opt').forEach(b=>{b.disabled=true;if(+b.dataset.opt===q[2])b.classList.add('good')});if(!ok)sel.classList.add('badc');else addXp(1);$('#actFoot').className=ok?'right':'wrong';$('#actFb').textContent=ok?'Isso aí!':'Resposta certa: '+q[1][q[2]];$('#actFb').classList.remove('hide');$('#actNext').textContent='Continuar';return false}});
-    });
+    (X.quiz||[]).forEach((q,qi)=>steps.push(quizStep({key:L.id+'#'+qi,q:q[0],opts:q[1],c:q[2],exp:(EXPL[L.id]||[])[qi]||''})));
     steps.push({html:()=>`<div class="kicker">FALA LIVRE</div><h2>Fale por 1 minuto</h2><p>${esc(L.speak)}</p><div class="chips">${(X.chips||[]).map(c=>`<span>${esc(c)}</span>`).join('')}</div>${X.ex?`<p class="mute small" style="font-weight:800">Exemplo (ouça e depois faça o seu):</p><p><i>${esc(X.ex)}</i></p><div class="row">${sayBtns(X.ex)}</div>`:''}<div style="margin-top:14px">${recBlock(L.title+': fala livre')}</div>`});
     if(X.read)X.read.split(/(?<=[.!?])\s+/).slice(0,2).forEach(f=>steps.push(shadowStep({kicker:'SHADOWING · LEITURA',en:f})));
     if(X.read)steps.push({html:()=>`<div class="kicker">LEITURA</div><p style="font-size:20px;line-height:1.6">${esc(X.read)}</p><p class="mute small">${esc(X.gloss)}</p><div class="row">${sayBtns(X.read)}</div><div class="tip">Leia uma vez em silêncio e uma vez em voz alta, junto com a voz.</div>`});
@@ -553,6 +599,7 @@ function renderSongs(){
 function renderMe(){
   const tx=totalXp();$('#eStreak').textContent=streak();$('#eXp').textContent=tx;$('#eLvl').textContent=level(tx);
   $('#goalSel').innerHTML=[[30,'Leve'],[50,'Normal'],[80,'Puxado'],[120,'Intenso']].map(([v,l])=>`<button class="${goal()===v?'p':''}" data-goal="${v}">${l} · ${v} XP</button>`).join('');
+  const E=Object.values(errs());$('#errBox').innerHTML=E.length?`<button class="p" data-errs="1">Rever agora (${E.length})</button><div class="card" style="margin-top:10px;padding:4px 14px">${E.map(e=>`<div class="song" style="grid-template-columns:1fr"><div><b class="small">${esc(e.q)}</b>${e.card?'':`<div class="small mute">Certa: ${esc(e.opts[e.c])}</div>`}</div></div>`).join('')}</div>`:'<p class="mute small">Nenhum erro guardado. Quando errar no quiz ou num cartão, ele aparece aqui.</p>';
   const lb=P().lastBackup;$('#bkDot').classList.toggle('hide',!!lb&&diffDays(lb,today())<7);
   const rs=Object.entries(S.recs).sort((a,b)=>a[0]<b[0]?1:-1).slice(0,15);
   $('#recs').innerHTML=rs.length?rs.map(([k,r])=>`<div class="card" style="margin-bottom:8px"><b class="small">${esc(r.label)}</b><div class="mute small">${esc(new Date(r.at).toLocaleString('pt-BR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}))}</div>${localUrls[k]?`<audio controls src="${localUrls[k]}"></audio>`:''}</div>`).join(''):'<p class="mute small">Suas gravações aparecem aqui. Compare daqui a um mês!</p>';
@@ -567,7 +614,9 @@ document.addEventListener('click',e=>{
   if(d.node){if(d.node==='revisao')actCards();else if(d.node==='licao'){const Ld=LESSONS.find(x=>P().lessonDone[x.id]===today());actLesson(Ld||curLesson())}else if(d.node==='abc')actAbc();else if(d.lesson)actQuick(LESSONS.find(x=>x.id===d.lesson));return}
   if(d.extra){d.extra==='abc'?actAbc():actLesson();return}
   if(b.id==='showAns'){$('#ans').classList.remove('hide');$('#gbtn').classList.remove('hide');$('#hint').classList.add('hide');b.classList.add('hide');say(b.closest('#actBody').querySelector('#ans .big').textContent);return}
-  if(d.grade){grade(d.id,+d.grade);nextStep();return}
+  if(d.grade){const E=errs(),k='card:'+d.id,g=+d.grade;if(d.fromerr){if(g===2&&E[k]){E[k].ok=(E[k].ok||0)+1;if(E[k].ok>=2)delete E[k]}else if(E[k])E[k].ok=0;addXp(g===2?3:1);save()}else{grade(d.id,g);if(g===0){const c=allCards().find(x=>x.id===d.id);E[k]={key:k,card:d.id,q:c.pt,ok:0,when:today()}}save()}nextStep();return}
+  if('explain' in d){explainNow();return}
+  if(d.errs){actErrors();return}
   if(d.opt!==undefined&&!b.disabled){document.querySelectorAll('.opt').forEach(x=>x.classList.toggle('sel',x===b));return}
   if(d.say!==undefined){say(d.say,1);return}
   if(d.slow!==undefined){say(d.slow,0.7);return}
