@@ -406,7 +406,7 @@ function nodes(){
   const L=curLesson(),Ld=LESSONS.find(x=>P().lessonDone[x.id]===today());
   if(Ld)out.push({k:'licao',ic:'song',l:Ld.title,s:Ld.sub,done:true});
   else if(L)out.push({k:'licao',ic:'song',l:L.title,s:L.sub});
-  out.push({k:'shadow',ic:'wave',l:'Shadowing',s:'5 frases para repetir junto'});
+  out.push({k:'shadow',ic:'wave',l:'Shadowing',s:'Frases de '+SONGS.find(x=>x.id===weekLesson().song).t});
   const nx=nextAbc();
   if(w>=1&&w<=5&&(nx||dd.abc))out.push({k:'abc',ic:'video',l:'Aula ABC Fluent',s:dd.abc?'Feito':nx.t});
   for(const X of LESSONS){const st=P().lessonDone[X.id];if(!st)continue;for(const n of [2,6,13])if(addDays(st,n)===today())out.push({k:'rev-'+X.id,ic:'star',l:'Revisão rápida',s:X.sub,lesson:X.id})}
@@ -552,12 +552,11 @@ function actErrors(){const list=Object.values(errs()).sort((a,b)=>a.when<b.when?
   openAct(list.map(it=>it.card?cardStep(CARDS.concat(Object.values(S.mycards||{})).find(c=>c.id===it.card),true):quizStep(it,true)),()=>{const n=Object.keys(errs()).length;endScreen('Erros revisados!',5,n?`Ainda tem ${n} na lista. Cada um sai depois de acertar 2 vezes.`:'Sua lista de erros está vazia!');addXp(5)})}
 
 /* ---------- shadowing do dia (lista) ---------- */
-function shadowPool(){const ls=LESSONS.filter(L=>P().lessonStart[L.id]||P().lessonDone[L.id]);if(!ls.length&&curLesson())ls.push(curLesson());
-  const out=[];ls.forEach(L=>{L.links.forEach(r=>out.push({en:r[0],sound:r[1],pt:r[2]}));L.cards.forEach(id=>{const c=CARDS.find(x=>x.id===id);if(c)out.push({en:c.en,pt:c.pt})})});
-  const seen=new Set();return out.filter(x=>!seen.has(x.en)&&seen.add(x.en))}
-function dailyShadow(){const pool=shadowPool();if(pool.length<=5)return pool;const seed=diffDays('2026-01-01',today())*5;return Array.from({length:5},(_,i)=>pool[(seed+i)%pool.length])}
-function actShadow(){const list=dailyShadow();
-  openAct([{html:()=>`<div class="kicker">SHADOWING</div><h2>Repita junto com a voz</h2><p class="mute">Toque e fale <b>ao mesmo tempo</b> que a voz, copiando o ritmo. Primeiro devagar, depois normal. 5 vezes cada frase. Depois grave e compare.</p>${list.map((f,i)=>`<div class="phr"><b>"${esc(f.en)}"</b>${f.sound?`<span class="sound" style="font-size:16px">${esc(f.sound)}</span><br>`:''}<span class="mute small">${esc(f.pt||'')}</span><div class="row" style="margin-top:8px">${sayBtns(f.en)}<button class="sm" data-rec="${esc('Shadowing: '+f.en)}">● Gravar esta</button></div><div class="recout"></div>${SR?`<button class="sm" data-chk="${esc(f.en)}" style="margin-top:6px">🎙 Conferir pronúncia</button><div class="small chk"></div>`:''}</div>`).join('')}`,next:'Terminei'}],
+function weekLesson(){const st=LESSONS.filter(L=>P().lessonStart[L.id]&&!P().lessonDone[L.id]);return st[st.length-1]||curLesson()||LESSONS[LESSONS.length-1]}
+function dailyShadow(){const L=weekLesson();P().myLines??={};return L.links.map(r=>({en:r[0],sound:r[1],pt:r[2]})).concat((P().myLines[L.id]||[]).map(t=>({en:t,mine:1})))}
+function actShadow(){
+  const L=weekLesson(),song=SONGS.find(x=>x.id===L.song);
+  openAct([{html:()=>{const list=dailyShadow();return `<div class="kicker">SHADOWING · ${esc(song.t.toUpperCase())}</div><h2>Repita junto com a voz</h2><p class="mute">Toque e fale <b>ao mesmo tempo</b> que a voz, copiando o ritmo. Primeiro devagar, depois normal. 5 vezes cada frase. Depois grave e compare.</p>${list.map((f,i)=>`<div class="phr"><b>"${esc(f.en)}"</b>${f.sound?`<span class="sound" style="font-size:16px">${esc(f.sound)}</span><br>`:''}<span class="mute small">${esc(f.pt||'')}</span><div class="row" style="margin-top:8px">${sayBtns(f.en)}<button class="sm" data-rec="${esc('Shadowing: '+f.en)}">● Gravar esta</button></div><div class="recout"></div>${SR?`<button class="sm" data-chk="${esc(f.en)}" style="margin-top:6px">🎙 Conferir pronúncia</button><div class="small chk"></div>`:''}</div>`).join('')}<button class="sm" data-addline="${L.id}" style="margin-top:14px">+ Adicionar outra frase desta música</button><p class="mute small">Ouviu uma frase da música que quer treinar? Escreva aqui e ela entra no seu shadowing.</p>`},next:'Terminei'}],
    ()=>{dayDoc().shadow=true;addXp(15);save();endScreen('Shadowing feito!',15,'Amanhã vêm outras frases.')})}
 function checkLine(btn,target){const out=btn.nextElementSibling,r=new SR();r.lang='en-US';r.maxAlternatives=3;out.textContent='Pode falar…';
   r.onresult=e=>{const alts=[...e.results[0]].map(x=>x.transcript);const said=new Set(alts.flatMap(norm));const tw=target.split(/\s+/);let ok=0;
@@ -632,6 +631,7 @@ document.addEventListener('click',e=>{
   if(d.grade){const E=errs(),k='card:'+d.id,g=+d.grade;if(d.fromerr){if(g===2&&E[k]){E[k].ok=(E[k].ok||0)+1;if(E[k].ok>=2)delete E[k]}else if(E[k])E[k].ok=0;addXp(g===2?3:1);save()}else{grade(d.id,g);if(g===0){const c=allCards().find(x=>x.id===d.id);E[k]={key:k,card:d.id,q:c.pt,ok:0,when:today()}}save()}nextStep();return}
   if('explain' in d){explainNow();return}
   if(d.chk){checkLine(b,d.chk);return}
+  if(d.addline){const t=(prompt('Escreva a frase da música, em inglês:')||'').trim();if(t){P().myLines??={};(P().myLines[d.addline]??=[]).push(t.slice(0,120));save();showStep()}return}
   if(d.errs){actErrors();return}
   if(d.opt!==undefined&&!b.disabled){document.querySelectorAll('.opt').forEach(x=>x.classList.toggle('sel',x===b));return}
   if(d.say!==undefined){say(d.say,1);return}
