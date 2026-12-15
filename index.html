@@ -2,250 +2,157 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Meu inglês</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ccircle cx=%2250%22 cy=%2250%22 r=%2250%22 fill=%22%23f7b6cf%22/%3E%3C/svg%3E">
 <meta name="theme-color" content="#f7b6cf">
-<meta name="claude:search" content="App pessoal de estudo de inglês por música e séries: pontos de ação do dia, lições passo a passo, cartões de revisão espaçada com áudio, gravação de voz para shadowing, repertório de músicas e cenas, fases do plano de fluência e mini-teste mensal. Parecido com um caderno de estudos com Anki e diário de progresso.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;
---bg:light-dark(#fff9fb,#161114);--card:light-dark(#ffffff,#1f191d);--ink:light-dark(#1a1418,#f6eff2);--mute:light-dark(#6d6168,#b3a6ad);
---line:light-dark(#f0e2e8,#352a31);--red:#f7b6cf;--on:#4a1f33;--pk:light-dark(#c4547f,#f7b6cf);--red2:light-dark(#fdeef4,#3a2230);--sun:#ffc23d;--sun2:light-dark(#fff4d6,#3a3016);--ok:light-dark(#1f8a5b,#4fd39a)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
-h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.1;margin:0}
-h1{font-size:clamp(30px,6vw,46px);font-weight:800}
-h2{font-size:22px;font-weight:800;margin:28px 0 10px}
-h3{font-size:17px;font-weight:700;margin:16px 0 6px}
-a{color:inherit}
-button,select,input,textarea{font:inherit;font-size:16px;color:inherit}
-button{cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:8px 14px;background:var(--line);font-weight:600}
-button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
-button.p{background:var(--red);color:var(--on)}
-button.s{background:var(--sun);color:#1a1418}
-button.g{background:transparent;border:1.5px solid var(--line)}
-input,select,textarea{background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:10px;min-height:44px;width:100%}
-.wrap{max-width:900px;margin:0 auto;padding:0 16px}
-header.top{background:var(--red);color:var(--on);padding:22px 0 26px}
-header.top .mute{color:#7a4a5e}
-.mute{color:var(--mute);font-size:14px}
-.small{font-size:13px}
+:root{color-scheme:light dark;--bg:light-dark(#fff8fb,#1b1418);--card:light-dark(#ffffff,#271d23);--ink:light-dark(#3a1f2c,#fbeef4);--mute:light-dark(#8a6878,#c7aab8);
+--line:light-dark(#f3dde7,#3a2a33);--pk:#f7b6cf;--pk2:light-dark(#fde9f1,#3a2430);--pkd:light-dark(#c4547f,#f7b6cf);--on:#4a1f33;--ok:#58c27d;--okd:light-dark(#2f8f52,#7fe0a2);--bad:#ff6b81;--sun:#ffc23d;--fire:#ff9b4a}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+h1,h2,h3{margin:0;line-height:1.15;font-weight:900}
+button{font:inherit;color:inherit;cursor:pointer;border:0;border-radius:16px;min-height:48px;padding:10px 16px;font-weight:800;background:var(--card);border:2px solid var(--line);border-bottom-width:4px}
+button:active{transform:translateY(2px);border-bottom-width:2px}
+button.p{background:var(--pk);border-color:#e893b5;color:var(--on)}
+button.ok{background:var(--ok);border-color:#3f9e62;color:#fff}
+button.sm{min-height:40px;padding:6px 12px;font-size:15px}
+button:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+select{font:inherit;width:100%;min-height:48px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:inherit;padding:8px}
+a{color:var(--pkd)}
+.wrap{max-width:640px;margin:0 auto;padding:0 18px}
+.mute{color:var(--mute)}.small{font-size:14px}.hide{display:none!important}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
-.hero{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;margin-top:14px}
-.ring{width:110px;height:110px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--sun) calc(var(--p)*1%),rgba(255,255,255,.55) 0)}
-.ring div{width:84px;height:84px;border-radius:50%;background:var(--red);display:grid;place-items:center;text-align:center;font:800 24px/1 Archivo,sans-serif}
-.flame::before{content:"";display:inline-block;width:.8em;height:.95em;margin-right:4px;vertical-align:-2px;background:#ff8a3d;-webkit-mask:var(--fl) center/contain no-repeat;mask:var(--fl) center/contain no-repeat}
-:root{--fl:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 30'%3E%3Cpath d='M12 0c1 6 9 9 9 18a9 9 0 0 1-18 0c0-5 3-7 4-11 1 3 3 4 3 4S9 6 12 0z'/%3E%3C/svg%3E")}
-.flame.off::before{background:#b9a7b0}
-.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:16px;max-width:460px}
-.week div{text-align:center;font-size:12px;font-weight:600}
-.week i{display:grid;place-items:center;width:34px;height:34px;margin:4px auto 0;border-radius:50%;background:rgba(255,255,255,.6);font-style:normal}
-.week i.ok{background:#ff8a3d;color:#fff}.week i.part{background:#ffd9bf}.week i.today{outline:2px solid var(--on)}
-.toast{position:fixed;left:50%;top:18px;transform:translateX(-50%);background:var(--card);border:2px solid var(--red);border-radius:16px;padding:14px 18px;z-index:20;box-shadow:0 10px 30px rgba(0,0,0,.18);font-weight:700;text-align:center;max-width:90vw}
-.toast small{display:block;font-weight:500;color:var(--mute)}
-.xpf{position:fixed;right:18px;bottom:96px;background:var(--sun);color:#3a2a00;font-weight:800;border-radius:999px;padding:6px 12px;z-index:20}
-@media(prefers-reduced-motion:no-preference){.toast{animation:pop .35s ease}.xpf{animation:up 1s ease forwards}@keyframes pop{from{transform:translate(-50%,-20px);opacity:0}}@keyframes up{to{transform:translateY(-40px);opacity:0}}}
-.ring small{display:block;font:500 12px Inter,sans-serif;margin-top:3px}
-.stats{display:flex;gap:18px;flex-wrap:wrap;margin-top:10px}
-.stats b{font:800 26px Archivo,sans-serif;display:block}
-.task{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
-.task:last-child{border:0}
-.chk{width:44px;height:44px;border-radius:12px;border:2px solid var(--line);background:transparent;padding:0;font-size:20px;color:var(--ok)}
-.chk.on{background:var(--ok);border-color:var(--ok);color:#fff}
-.task.done .tt{text-decoration:line-through;color:var(--mute)}
-.tag{display:inline-block;font-size:12px;font-weight:600;border-radius:999px;padding:2px 9px;background:var(--red2);color:light-dark(#a8406a,#ffc2da)}
-.tag.y{background:var(--sun2);color:light-dark(#7a5300,#ffd77a)}
-.tag.k{background:var(--line);color:var(--mute)}
-nav.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(6,minmax(0,1fr));z-index:5;padding-bottom:env(safe-area-inset-bottom)}
-nav.tabs a{text-decoration:none;text-align:center;padding:9px 2px 10px;font-size:12px;font-weight:600;color:var(--mute);min-height:56px}
-nav.tabs a svg{display:block;margin:0 auto 3px;width:22px;height:22px}
-nav.tabs a.on{color:var(--pk)}
+.card{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:16px}
+/* topo */
+.top{display:flex;justify-content:space-between;align-items:center;padding:calc(14px + env(safe-area-inset-top)) 0 6px;gap:12px}
+.chip{display:inline-flex;align-items:center;gap:6px;font-weight:900;font-size:18px}
+.flame{width:22px;height:26px;fill:var(--fire)}.flame.off{fill:#c9b3bd}
+.gem{width:22px;height:22px;fill:var(--pkd)}
+.goal{margin:14px 0 6px}
+.goalbar{height:16px;border-radius:99px;background:var(--line);overflow:hidden}
+.goalbar i{display:block;height:100%;background:linear-gradient(90deg,var(--pk),#ee8fb5);border-radius:99px;transition:width .5s}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:14px 0 4px;text-align:center;font-size:13px;font-weight:800;color:var(--mute)}
+.week i{display:grid;place-items:center;width:32px;height:32px;margin:4px auto 0;border-radius:50%;background:var(--line);font-style:normal;color:#fff}
+.week i.ok{background:var(--fire)}.week i.part{background:#ffd3b3}.week i.t{outline:2.5px solid var(--pkd);outline-offset:2px}
+/* trilha */
+.path{display:flex;flex-direction:column;align-items:center;gap:22px;padding:24px 0 10px}
+.node{display:flex;flex-direction:column;align-items:center;gap:8px;position:relative;background:none;border:0;padding:0;min-height:0}
+.node:active{transform:none}
+.node .b{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;background:var(--pk);box-shadow:0 7px 0 #e893b5;transition:transform .1s}
+.node:active .b{transform:translateY(5px);box-shadow:0 2px 0 #e893b5}
+.node .b svg{width:38px;height:38px;fill:none;stroke:var(--on);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.node.done .b{background:var(--ok);box-shadow:0 7px 0 #3f9e62}.node.done .b svg{stroke:#fff}
+.node.lock .b{background:var(--line);box-shadow:0 7px 0 light-dark(#e2cbd5,#2a1f25)}.node.lock .b svg{stroke:var(--mute)}
+.node .l{font-weight:900;font-size:16px;text-align:center}.node .s{font-size:13px;color:var(--mute);margin-top:-6px;text-align:center;max-width:220px}
+.node.l1{transform:translateX(-52px)}.node.r1{transform:translateX(52px)}
+.go{position:absolute;top:-38px;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:3px 12px;font-weight:900;color:var(--pkd);font-size:14px;white-space:nowrap}
+.go::after{content:"";position:absolute;left:50%;bottom:-8px;margin-left:-7px;border:7px solid transparent;border-top-color:var(--line);border-bottom:0}
+@media(prefers-reduced-motion:no-preference){.go{animation:bob 1.4s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-5px)}}}
+.donebox{text-align:center;padding:10px 0 20px}
+/* abas */
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:2px solid var(--line);display:grid;grid-template-columns:repeat(3,1fr);padding-bottom:env(safe-area-inset-bottom);z-index:5}
+nav a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 0;text-decoration:none;color:var(--mute);font-weight:800;font-size:13px}
+nav a svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+nav a.on{color:var(--pkd)}
 .view{display:none}.view.on{display:block}
-.seg{display:inline-flex;background:var(--line);border-radius:12px;padding:3px;gap:3px}
-.seg button{background:transparent}.seg button.on{background:var(--card)}
-.steps{list-style:none;padding:0;margin:0}
-.steps li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;padding:8px 0;align-items:start}
-table{border-collapse:collapse;width:100%;font-size:15px}
-th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
-th{font-size:13px;color:var(--mute);font-weight:600}
-.flash{min-height:230px;display:grid;place-items:center;text-align:center;padding:24px}
-.flash .en{font:700 26px/1.2 Archivo,sans-serif}
-.flash .pt{font-size:18px}
-.bar{height:10px;background:var(--line);border-radius:99px;overflow:hidden}
-.bar i{display:block;height:100%;background:var(--red);border-radius:99px}
-.bar.y i{background:var(--sun)}
-.song{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:12px 0;border-bottom:1px solid var(--line);align-items:center}
-.lv{display:flex;gap:4px}
-.lv button{min-height:36px;padding:4px 8px;font-size:13px;background:transparent;border:1.5px solid var(--line)}
-.lv button.on{background:var(--red);border-color:var(--red);color:var(--on)}
-.w-ok{color:var(--ok);font-weight:600}.w-no{color:var(--pk);text-decoration:underline dotted}
-.note{background:var(--sun2);border-radius:12px;padding:10px 12px;font-size:14px}
-details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
-audio{width:100%;height:40px}
-.hide{display:none!important}
-.task2{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
-.task2:last-child{border:0}
-.task2 summary{display:block;min-height:44px;list-style:none}.task2 summary::-webkit-details-marker{display:none}
-.task2 .n{font-size:12px;font-weight:700;color:var(--pk)}
-.task2.done .tt{text-decoration:line-through;color:var(--mute)}
-.det{margin-top:10px;padding:12px;border-radius:12px;background:var(--bg)}
-.det ol{margin:6px 0 10px;padding-left:20px}
-.det li{margin:4px 0}
-#player{position:fixed;left:0;right:0;bottom:56px;max-height:70vh;overflow:auto;background:var(--card);border-top:3px solid var(--red);z-index:6;padding:10px 0;box-shadow:0 -6px 20px rgba(0,0,0,.12)}
-#player button{min-height:40px;padding:6px 10px;font-size:14px}
-#player button.on{background:var(--red);color:var(--on)}
-body.pl{padding-bottom:min(70vh,520px)}
-#ytp iframe{width:100%;height:100%;border:0;border-radius:10px}
-.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;margin:0;padding:0;list-style:none;counter-reset:h}
-.how li{counter-increment:h;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 12px 12px 52px;position:relative;font-size:15px}
-.how li::before{content:counter(h);position:absolute;left:12px;top:12px;width:30px;height:30px;border-radius:50%;background:var(--red);color:var(--on);display:grid;place-items:center;font:800 15px Archivo,sans-serif}
-#sync{font-size:12px}
-@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.ring{width:92px;height:92px}.ring div{width:70px;height:70px;font-size:20px}}
-@media(prefers-reduced-motion:no-preference){.bar i{transition:width .4s}}
+/* atividade em tela cheia */
+#act{position:fixed;inset:0;background:var(--bg);z-index:30;display:flex;flex-direction:column}
+#act .bar{display:flex;align-items:center;gap:14px;padding:calc(12px + env(safe-area-inset-top)) 18px 8px;max-width:640px;margin:0 auto;width:100%}
+#act .x{min-height:44px;width:44px;padding:0;border:0;background:none;font-size:26px;color:var(--mute)}
+#act .prog{flex:1;height:16px;border-radius:99px;background:var(--line);overflow:hidden}
+#act .prog i{display:block;height:100%;background:var(--ok);border-radius:99px;transition:width .35s}
+#actBody{flex:1;overflow:auto;padding:8px 18px 20px;max-width:640px;margin:0 auto;width:100%}
+#actFoot{padding:12px 18px calc(14px + env(safe-area-inset-bottom));border-top:2px solid var(--line);max-width:640px;margin:0 auto;width:100%}
+#actFoot.right{background:light-dark(#d9f5e2,#1f3a2a);border-color:transparent}#actFoot.wrong{background:light-dark(#ffe1e6,#3d1f25);border-color:transparent}
+#actFoot .fb{font-weight:900;margin-bottom:8px}
+#actNext{width:100%}
+.kicker{font-weight:900;color:var(--pkd);font-size:14px;letter-spacing:.02em;margin:6px 0}
+.big{font-size:28px;font-weight:900;line-height:1.2;margin:8px 0}
+.sound{font-size:20px;font-weight:800;color:var(--pkd)}
+.opt{display:block;width:100%;text-align:left;margin:10px 0;font-weight:700}
+.opt.sel{border-color:var(--pkd);background:var(--pk2)}
+.opt.good{border-color:var(--ok);background:light-dark(#d9f5e2,#1f3a2a)}.opt.badc{border-color:var(--bad);background:light-dark(#ffe1e6,#3d1f25)}
+.ytwrap{position:relative;padding-top:56.25%;border-radius:16px;overflow:hidden;background:#000;margin:10px 0}
+.ytwrap>div,.ytwrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.ctl{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}
+.ctl button{min-height:42px;padding:6px 12px;font-size:15px}
+.ctl button.on{background:var(--pk);border-color:#e893b5;color:var(--on)}
+.tip{background:var(--pk2);border-radius:14px;padding:10px 12px;font-size:15px;margin:10px 0}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.chips span{background:var(--pk2);border-radius:99px;padding:6px 12px;font-weight:700;font-size:15px}
+.phr{border-bottom:2px solid var(--line);padding:12px 0}.phr:last-child{border:0}
+.phr b{font-size:20px;display:block;margin-bottom:6px}
+.flip{text-align:center;padding:30px 10px}
+.stat{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center}
+.stat b{font-size:26px;display:block}
+.song{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:12px 0;border-bottom:2px solid var(--line)}
+.song:last-child{border:0}
+.heart{min-height:40px;width:44px;padding:0;font-size:20px}
+.heart.on{background:var(--pk);border-color:#e893b5}
+details summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:center}
+.toast{position:fixed;left:50%;top:calc(16px + env(safe-area-inset-top));transform:translateX(-50%);background:var(--card);border:2px solid var(--pk);border-radius:18px;padding:12px 18px;z-index:50;box-shadow:0 10px 30px rgba(0,0,0,.18);font-weight:900;text-align:center;max-width:90vw}
+.toast small{display:block;font-weight:700;color:var(--mute)}
+.end{text-align:center;padding:40px 10px}
+.end .xp{display:inline-block;background:var(--sun);color:#3a2a00;border-radius:16px;padding:10px 18px;font-weight:900;font-size:22px;margin:14px 0}
+audio{width:100%;height:40px;margin-top:6px}
+@media(prefers-reduced-motion:no-preference){.toast{animation:pop .35s ease}@keyframes pop{from{transform:translate(-50%,-20px);opacity:0}}}
 </style>
-<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
-<header class="top"><div class="wrap">
-  <div class="row" style="justify-content:space-between"><span class="mute" id="today">Hoje</span><span class="mute" id="sync">Salvo neste aparelho</span></div>
-  <div class="hero">
-    <div class="ring" id="ring" style="--p:0"><div><span id="ringN">0</span><small id="ringS">de 50 XP</small></div></div>
-    <div><h1 id="hello">Meu inglês</h1>
-      <div class="stats"><div><b id="stStreak" class="flame">0</b><span class="mute">dias seguidos</span></div><div><b id="stXp">0</b><span class="mute" id="stLvl">XP · nível 1</span></div><div><b id="stDue">0</b><span class="mute">cartões para revisar</span></div></div>
-    </div>
-  </div>
-  <div class="week" id="week"></div>
-</div></header>
+<svg width="0" height="0" style="position:absolute"><defs><symbol id="fl" viewBox="0 0 24 30"><path d="M12 0c1 6 9 9 9 18a9 9 0 0 1-18 0c0-5 3-7 4-11 1 3 3 4 3 4S9 6 12 0z"/></symbol><symbol id="gm" viewBox="0 0 24 24"><path d="M6 3h12l4 6-10 13L2 9z"/></symbol></defs></svg>
 
 <main class="wrap">
 <section class="view" id="v-hoje">
-  <div id="howBox"><h2>Como usar o app</h2>
-  <ol class="how"><li><b>Comece sempre aqui, em Hoje.</b> O app já escolhe o que você faz no dia.</li><li><b>Faça os passos de cima para baixo.</b> Toque no passo para ver as instruções e a música.</li><li><b>Marque o ✓</b> quando terminar. O círculo rosa enche e a sequência de dias sobe.</li><li><b>As outras abas são para consultar</b> e treinar mais quando quiser.</li></ol>
-  <button class="g" id="howHide" style="margin-top:8px">Entendi, esconder</button></div>
-  <h2>Seu estudo de hoje</h2>
-  <div class="card" id="tasks"></div>
-  <p class="mute small" id="tight">Dia apertado? Faça só a revisão de cartões. Não quebrar a sequência vale mais que o tempo total.</p>
-  <h2>Em andamento</h2>
-  <div class="grid" id="now"></div>
-  <p class="note" style="margin-top:20px"><b>Suposições ainda não confirmadas:</b> ~30 min nos dias úteis e ~1h30 no fim de semana; o que mais trava é a fala; modelo de pronúncia americano. Me diga no projeto se algo estiver diferente e eu ajusto o app.</p>
+  <div class="top">
+    <div class="chip"><svg class="flame" id="fl"><use href="#fl"/></svg><span id="stStreak">0</span></div>
+    <div class="mute small" id="hello" style="font-weight:800"></div>
+    <div class="chip"><svg class="gem"><use href="#gm"/></svg><span id="stXp">0</span></div>
+  </div>
+  <div class="goal"><div class="row" style="justify-content:space-between;font-weight:900"><span>Meta do dia</span><span id="goalTxt">0/50 XP</span></div><div class="goalbar"><i id="goalBar" style="width:0"></i></div></div>
+  <div class="week" id="week"></div>
+  <div class="path" id="path"></div>
+  <div id="extra"></div>
 </section>
 
-<section class="view" id="v-licoes">
-  <h2>Lições</h2>
-  <div id="lessonList" class="grid"></div>
-  <div id="lesson"></div>
-  <h2>Curso em vídeo: ABC Fluent, Nível 0</h2>
-  <p class="mute">20 vídeos na ordem certa. Um por dia útil aparece em Hoje. Marque os que já viu.</p>
-  <div class="card" id="abc" style="padding:4px 14px"></div>
+<section class="view" id="v-musicas">
+  <h2 style="margin:22px 0 4px">Músicas</h2>
+  <p class="mute small">Toque ▶ para ouvir dentro do app. Marque o coração quando souber cantar sem a letra.</p>
+  <div id="songs"></div>
 </section>
 
-<section class="view" id="v-revisar">
-  <h2>Revisão espaçada</h2>
-  <p class="mute">Leia em português, diga a frase em inglês em voz alta, depois vire o cartão. Cada acerto empurra o cartão para mais longe: 1, 2, 4, 7, 14 e 30 dias.</p>
-  <div class="card flash" id="flash"></div>
-  <div class="row" id="flashBtns" style="justify-content:center;margin-top:12px"></div>
-  <details style="margin-top:22px"><summary>Criar cartão novo</summary>
-    <div class="grid" style="margin-top:8px">
-      <input id="ncEn" placeholder="Frase em inglês (ex.: I could use some help)">
-      <input id="ncPt" placeholder="Significado em português">
-      <input id="ncSrc" placeholder="De onde veio (música, cena)">
-    </div>
-    <div class="row" style="margin-top:10px"><button class="p" id="ncAdd">Adicionar cartão</button></div>
-  </details>
-  <h2>Todos os cartões</h2>
-  <div class="card" style="padding:4px 12px"><table class="stack"><thead><tr><th>Inglês</th><th>Português</th><th>Nível</th><th>Próxima</th></tr></thead><tbody id="allCards"></tbody></table></div>
-</section>
-
-<section class="view" id="v-gravar">
-  <h2>Shadowing e gravação</h2>
-  <p class="mute">Escolha uma frase, ouça o modelo, repita junto e grave. Compare suas gravações ao longo das semanas.</p>
-  <div class="card">
-    <label class="mute small" for="phrase">Frase para treinar</label>
-    <select id="phrase"></select>
-    <input id="phraseFree" placeholder="Ou escreva sua própria frase" style="margin-top:8px">
-    <div class="row" style="margin-top:12px">
-      <button class="s" id="btnHear">Voz modelo</button>
-      <button class="g" id="btnSlow">Ouvir devagar</button>
-      <button class="p" id="btnMic">Falar e conferir</button>
-      <label class="row" style="gap:6px"><button class="p" id="btnRec" type="button">Gravar áudio</button></label>
-      <input type="file" id="recFile" accept="audio/*" capture class="hide">
-    </div>
-    <label class="small mute" style="display:block;margin-top:12px">Voz modelo<select id="voiceSel"><option>Carregando vozes…</option></select></label>
-    <p class="mute small">Ficou robótica? No iPhone: Ajustes › Acessibilidade › Conteúdo Falado › Vozes › Inglês › baixe a <b>Ava (Premium)</b> ou a <b>Zoe (Premium)</b>. Depois escolha aqui. Para o som de verdade, use "Na música" nas lições.</p>
-    <p class="mute small" id="ttsNote">A voz modelo lê a frase. Para ouvir o trecho cantado ou a fala do ator, abra a música ou a cena pelos links.</p>
-    <div id="dictOut" style="margin-top:10px"></div>
-  </div>
-  <div class="card" style="margin-top:12px">
-    <h3 style="margin-top:0">Fala livre de 1 minuto</h3>
-    <p id="freePrompt" class="mute"></p>
-    <div class="row"><button class="g" id="btnTimer">Começar 1 minuto</button><span id="timer" style="font:800 28px Archivo,sans-serif">1:00</span></div>
-  </div>
-  <h2>Minhas gravações</h2>
-  <div id="recs" class="grid"></div>
-</section>
-
-<section class="view" id="v-repertorio">
-  <h2>Repertório</h2>
-  <div class="seg hide" role="tablist"><button id="segS" class="on">Músicas</button><button id="segC">Cenas</button></div>
-  <div id="songs" style="margin-top:12px"></div>
-  <div id="scenes" class="hide" style="margin-top:12px"></div>
-</section>
-
-<section class="view" id="v-plano">
-  <h2>Meta diária</h2>
-  <div class="card"><p class="mute small">Como no Duolingo: cada passo feito vale 10 XP, cada cartão vale 1 a 3 XP, gravar vale 10 XP. Bata a meta todo dia para manter o foguinho.</p>
-  <div class="seg" id="goalSeg"></div></div>
-  <h2>As 4 fases</h2>
-  <div id="phases" class="grid"></div>
-  <h2>Rotina da semana</h2>
-  <div class="card" style="padding:4px 12px"><table class="stack"><thead><tr><th>Dia</th><th>Bloco</th><th>O que fazer</th></tr></thead><tbody id="routine"></tbody></table></div>
-  <h2>Mini-teste mensal</h2>
-  <p class="mute">No último domingo do mês, 20 minutos. Os números mostram se a fase está boa ou se é hora de avançar.</p>
-  <div class="card">
-    <div class="grid">
-      <label>Escuta: % que entendeu de uma cena nova<input id="tListen" type="number" min="0" max="100" inputmode="numeric"></label>
-      <label>Fala: vezes que travou em 2 min<input id="tStuck" type="number" min="0" inputmode="numeric"></label>
-      <label>Leitura: palavras novas por página<input id="tRead" type="number" min="0" inputmode="numeric"></label>
-    </div>
-    <div class="row" style="margin-top:10px"><button class="p" id="tSave">Salvar mini-teste</button><span class="mute small" id="tCards"></span></div>
-    <div id="tHist" style="margin-top:14px"></div>
-  </div>
-  <h2>Caderno de padrões</h2>
-  <p class="mute">Estruturas que se repetem nas músicas e cenas. Anote o molde e um exemplo seu.</p>
-  <div class="card">
-    <div class="grid"><input id="pPat" placeholder="Molde (ex.: I've been ___ing)"><input id="pEx" placeholder="Seu exemplo"></div>
-    <div class="row" style="margin-top:10px"><button class="p" id="pAdd">Anotar padrão</button></div>
-    <div id="pList" style="margin-top:10px"></div>
-  </div>
-  <h2>Levar o progresso para outro aparelho</h2>
-  <div class="card"><p class="mute small">O progresso fica salvo neste aparelho. Para usar em outro: toque em Copiar aqui, mande o texto para você mesma pelo WhatsApp e, no outro aparelho, toque em Colar.</p>
-  <div class="row"><button class="g" id="bkCopy">Copiar meu progresso</button><button class="g" id="bkPaste">Colar progresso de outro aparelho</button></div><p class="small mute" id="bkMsg"></p></div>
-  <h2>Ferramentas</h2>
-  <div class="grid">
-    <div class="card"><b>Language Reactor</b><p class="mute small">Legenda dupla na Netflix e no YouTube, pausa a cada fala.</p><a href="https://www.languagereactor.com/">languagereactor.com</a></div>
-    <div class="card"><b>YouGlish</b><p class="mute small">Como nativos pronunciam uma palavra, em vídeos reais.</p><a href="https://youglish.com/">youglish.com</a></div>
-    <div class="card"><b>Documentos</b><p class="mute small">O plano completo e as lições em texto.</p><a href="https://claude.ai/artifact/9D7BSXbWMA2GdSUhnkdgvy">Plano de fluência</a></div>
-  </div>
-  <p class="mute small" style="margin-top:20px">Os cartões deste app fazem o papel do Anki. Se você já usa o Anki, pode continuar nele também.</p>
+<section class="view" id="v-eu">
+  <h2 style="margin:22px 0 14px">Eu</h2>
+  <div class="card stat"><div><b id="eStreak">0</b><span class="mute small">dias seguidos</span></div><div><b id="eXp">0</b><span class="mute small">XP total</span></div><div><b id="eLvl">1</b><span class="mute small">nível</span></div></div>
+  <h3 style="margin:22px 0 8px">Meta diária</h3>
+  <div class="row" id="goalSel"></div>
+  <h3 style="margin:22px 0 8px">Voz modelo</h3>
+  <select id="voiceSel"><option>Carregando vozes…</option></select>
+  <p class="mute small">Se a voz estiver robótica, no iPhone vá em Ajustes › Acessibilidade › Conteúdo Falado › Vozes › Inglês e baixe a <b>Ava (Premium)</b>.</p>
+  <h3 style="margin:22px 0 8px">Guardar meu progresso <span id="bkDot" class="hide" style="color:var(--bad)">●</span></h3>
+  <p class="mute small">O progresso fica neste celular. Copie e mande para você mesma no WhatsApp; se trocar de aparelho, é só colar.</p>
+  <div class="row"><button id="bkCopy">Copiar progresso</button><button id="bkPaste">Colar progresso</button></div>
+  <p class="small mute" id="bkMsg"></p>
+  <h3 style="margin:22px 0 8px">Minhas gravações</h3>
+  <div id="recs"></div>
+  <details style="margin-top:22px"><summary>Plano de 12 meses</summary><div id="phases"></div></details>
+  <p class="mute small" style="margin:30px 0">Plano completo em texto: <a href="https://claude.ai/artifact/9D7BSXbWMA2GdSUhnkdgvy">abrir no Claude</a></p>
 </section>
 </main>
 
-<div id="player" class="hide"><div class="wrap">
-  <div class="row" style="justify-content:space-between;flex-wrap:nowrap"><b id="plT"></b><button id="plClose" class="p" style="flex:none" aria-label="Fechar o vídeo">✕ Fechar</button></div>
-  <div style="max-width:480px;margin:6px 0"><div style="position:relative;padding-top:56.25%"><div id="ytp" style="position:absolute;inset:0;width:100%;height:100%"></div></div></div>
-  <p class="small" id="plLoop" style="margin:4px 0 8px">Para repetir um trecho: toque "Início" e depois "Fim".</p>
-  <div class="row" style="gap:6px"><button data-rate="0.75">Devagar</button><button data-rate="1" class="on">Normal</button><button id="plA">Início do trecho</button><button id="plB">Fim do trecho</button><button id="plX">Tocar inteiro</button></div>
-  <div class="row hide" id="plSave" style="margin-top:8px"><button class="s" id="plSaveBtn">Salvar este trecho</button></div>
-</div></div></div>
-  <div class="row" style="gap:6px"><button data-rate="0.75">Devagar</button><button data-rate="1" class="on">Normal</button><button id="plA">Início do trecho</button><button id="plB">Fim do trecho</button><button id="plX">Tocar inteira</button><button id="plClose">Fechar</button></div>
-</div></div>
+<nav id="tabs">
+  <a href="#hoje" data-k="hoje"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Hoje</a>
+  <a href="#musicas" data-k="musicas"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>Músicas</a>
+  <a href="#eu" data-k="eu"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Eu</a>
+</nav>
 
-<nav class="tabs" id="tabs"></nav>
+<div id="act" class="hide">
+  <div class="bar"><button class="x" id="actX" aria-label="Sair">✕</button><div class="prog"><i id="actProg" style="width:0"></i></div></div>
+  <div id="actBody"></div>
+  <div id="actFoot"><div class="fb hide" id="actFb"></div><button class="p" id="actNext">Continuar</button></div>
+</div>
+<input type="file" id="recFile" accept="audio/*" capture class="hide">
 
 <script>
 {
@@ -254,7 +161,7 @@ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const pad=n=>String(n).padStart(2,'0');
 const dstr=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const today=()=>dstr(new Date());
-const addDays=(s,n)=>{const [y,m,d]=s.split('-').map(Number);const x=new Date(y,m-1,d+n);return dstr(x)};
+const addDays=(s,n)=>{const [y,m,d]=s.split('-').map(Number);return dstr(new Date(y,m-1,d+n))};
 const diffDays=(a,b)=>{const p=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};return Math.round((p(b)-p(a))/864e5)};
 const yt=q=>'https://www.youtube.com/results?search_query='+encodeURIComponent(q);
 const sp=q=>'https://open.spotify.com/search/'+encodeURIComponent(q);
@@ -406,347 +313,237 @@ const abcUrl=id=>'https://www.youtube.com/watch?v='+id+'&list='+ABC_LIST;
 const INTERVALS=[0,1,2,4,7,14,30];
 const NEW_PER_DAY=8;
 
+/* ---------- conteúdo extra por lição: quiz, fala livre, leitura ---------- */
+const EXTRA={
+ sem1:{quiz:[['"If I were you…" significa…',['Se eu fosse você…','Eu era você…','Se eu sou você…'],0],['Complete: "If I ___ a doctor, I would help people."',['were','am','be'],0],['Na fala rápida, "I would" vira…',["I'd","I'll","I'm"],0]],
+  chips:['If I were…','I would…',"I'd…"],ex:"If I were a man for a day, I would sleep until noon, I would eat a big burger and I would play video games all night.",
+  read:"If I were a singer, I would sing every night. I would travel around the world and meet new people. But I am not a singer. I am a student, and I sing in my car. That is fine for me.",gloss:'travel around the world = viajar pelo mundo · meet = conhecer · fine = de boa'},
+ l1:{quiz:[['"You can count on me" significa…',['Pode contar comigo','Conte até mim','Você me deve'],0],['"I\'ll be there" significa…',['Vou estar lá','Eu estava lá','Fique lá'],0],['Complete: "That\'s what friends are ___ to do."',['supposed','suppose','support'],0]],
+  chips:['You can count on me',"I'll be there",'in the middle of'],ex:"Last year I found myself stuck in the middle of a move. My friend said you can count on me, and she was there at eight. That's what friends are supposed to do.",
+  read:"My best friend lives far away, but I can count on her. When I have a problem, I call her and she listens. She is always there for me, and I am there for her.",gloss:'far away = longe · listens = escuta · always = sempre'},
+ l2:{quiz:[['"I don\'t feel like cooking" significa…',['Não estou a fim de cozinhar','Não sei cozinhar','Não gosto de cozinha'],0],['Na fala rápida, "want to" vira…',['wanna','gonna','gotta'],0],['"Pick up the phone" significa…',['Atender o telefone','Pegar o carregador','Desligar o telefone'],0]],
+  chips:["I don't feel like…",'I just wanna…','I swear'],ex:"Last Sunday I didn't feel like doing anything. I just wanted to stay in bed. My mom called, but I didn't pick up the phone.",
+  read:"Today I don't feel like working. I just wanna stay home, watch a series and eat popcorn. My phone is ringing, but I am not gonna pick it up. Tomorrow I will be productive, I swear.",gloss:'stay home = ficar em casa · ringing = tocando · I swear = eu juro'},
+ l3:{quiz:[['"I\'m making my way home" significa…',['Estou voltando para casa','Estou construindo minha casa','Fiz o meu caminho'],0],['"I miss you" soa como…',['ai-mí-shu','ai-miss-iu','ai-mí-zu'],0],['Complete: "Let\'s ___ some tests."',['run','go','make'],0]],
+  chips:["I'm walking…","I'm making my way…",'I miss…'],ex:"Right now I'm walking fast to the bus stop. I'm making my way home after work. I miss my bed!",
+  read:"It is seven o'clock. I am walking fast because it is raining. I am making my way home, and I am thinking about dinner. I miss my family, so I call my mom.",gloss:'raining = chovendo · thinking about = pensando em · dinner = jantar'},
+ l4:{quiz:[['"Tell me why" significa…',['Me diga por quê','Diga a ele','Por que não?'],0],['"I want it that way" soa como…',['ai-uón-ni-dhét-uêi','ai-uant-it-that-uei','ai-uon-tid-uei'],0],['"Where were you last night?" significa…',['Onde você estava ontem à noite?','Aonde você vai hoje à noite?','Onde você mora?'],0]],
+  chips:['Where were you…?','Tell me why…','I want…'],ex:"Where were you last night? I called you three times. Tell me why you didn't answer. I want the truth.",
+  read:"The police officer looks at the man. \"Where were you last night?\" he asks. The man says nothing. Then he says: \"I want a lawyer.\" The officer smiles: \"You're under arrest.\"",gloss:'looks at = olha para · asks = pergunta · smiles = sorri'}
+};
+
+
 /* ---------- estado ---------- */
 const LKEY='meu-ingles-v1';
 let S={prog:{},cards:{},mycards:{},days:{},tests:{},notes:{},recs:{}};
 try{const x=JSON.parse(localStorage.getItem(LKEY)||'null');if(x)S=Object.assign(S,x)}catch(e){}
-const P=()=>S.prog;
-P().songs??={};P().scenes??={};P().steps??={};P().lessonStart??={};P().phase??=1;P().audio??={};P().abc??={};P().yt??={};P().seg??={};
-let db=null,col=null,cloud=false;
-const queue={},timers={};
+function P(){const p=S.prog;p.songs??={};p.scenes??={};p.steps??={};p.lessonStart??={};p.lessonDone??={};p.phase??=1;p.abc??={};p.yt??={};p.seg??={};return p}
+P();
 function saveLocal(){try{localStorage.setItem(LKEY,JSON.stringify(S))}catch(e){}}
-function save(doc){
-  saveLocal();
-  if(!col||!cloud)return;
-  clearTimeout(timers[doc]);
-  timers[doc]=setTimeout(()=>flush(doc),700);
-}
-async function flush(doc){
-  if(queue[doc]){queue[doc]='again';return}
-  queue[doc]=true;
-  try{await col.doc(doc).set(JSON.parse(JSON.stringify(doc.startsWith('r_')?S.recs[doc]:S[doc]||{})));setSync('Salvo na sua conta')}
-  catch(e){setSync(e?.code==='quota_exceeded'?'Espaço cheio: não salvou':'Não salvou agora, tento de novo');}
-  const again=queue[doc]==='again';queue[doc]=false;if(again)flush(doc);
-}
-function setSync(t){$('#sync').textContent=t}
-
-/* ---------- utilidades de cartão ---------- */
-const allCards=()=>CARDS.concat(Object.values(S.mycards||{}));
-function cardState(id){return S.cards[id]}
-function dueList(){
-  const t=today(),list=allCards();
-  const due=list.filter(c=>cardState(c.id)&&cardState(c.id).due<=t);
-  const introducedToday=Object.values(S.cards).filter(s=>s.first===t).length;
-  const fresh=list.filter(c=>!cardState(c.id)).slice(0,Math.max(0,NEW_PER_DAY-introducedToday));
-  return due.concat(fresh);
-}
-function grade(id,g){
-  const t=today();let s=Object.assign({b:0,first:t},S.cards[id]||{});
-  if(g===0)s.b=1;else if(g===1)s.b=Math.max(1,s.b);else s.b=Math.min(6,s.b+1);
-  s.due=addDays(t,g===0?1:INTERVALS[s.b]);s.last=t;
-  S.cards[id]=s;addXp(g===2?3:1);mark('revisao',true,true);save('cards');
-}
-
-/* ---------- dias e tarefas ---------- */
-function dayDoc(){const t=today();S.days[t]??={};return S.days[t]}
-const XP_TASK=10;
-function goal(){return P().goal||50}
-function xpOf(d){return (S.days[d]&&S.days[d].xp)||0}
-function totalXp(){return Object.values(S.days).reduce((t,d)=>t+(d.xp||0),0)}
-function level(x){return Math.floor(Math.sqrt(x/40))+1}
-function toast(t,sub){const el=document.createElement('div');el.className='toast';el.innerHTML=esc(t)+(sub?`<small>${esc(sub)}</small>`:'');document.body.appendChild(el);setTimeout(()=>el.remove(),3200)}
-function addXp(n){
-  const dd=dayDoc(),before=dd.xp||0,lv0=level(totalXp());dd.xp=Math.max(0,before+n);save('days');
-  if(n>0){const f=document.createElement('div');f.className='xpf';f.textContent='+'+n+' XP';document.body.appendChild(f);setTimeout(()=>f.remove(),1100)}
-  if(before<goal()&&dd.xp>=goal())setTimeout(()=>toast('Meta do dia batida!',streak()+' dias seguidos. Volte amanhã para manter o foguinho.'),400);
-  else if(level(totalXp())>lv0)toast('Subiu para o nível '+level(totalXp())+'!','');
-}
-function mark(key,val,silent){const dd=dayDoc();const was=!!dd[key];dd[key]=val;if(!was&&val)addXp(XP_TASK);else if(was&&!val)addXp(-XP_TASK);save('days');if(!silent)render()}
-function curSong(){return SONGS.find(s=>P().songs[s.id]===1)||SONGS.find(s=>!P().songs[s.id])}
-function curScene(){return SCENES.find(s=>(P().scenes[s.id]?.lv)===1)||SCENES.find(s=>!P().scenes[s.id]?.lv)}
-function isLastSunday(d){const x=new Date(d);x.setDate(x.getDate()+7);return d.getDay()===0&&x.getMonth()!==d.getMonth()}
-function tasksFor(){
-  const d=new Date(),w=d.getDay(),out=[];const song=curSong(),scene=curScene();
-  const dueN=dueList().length;
-  if(w>=1&&w<=5)out.push({k:'revisao',t:'Revisar cartões (10 min)',s:dueN?dueN+' cartões esperando':'Nada pendente, ótimo',go:'#revisar'});
-  if(false)out.push({k:'cena',t:'Cena da semana (20 min)',s:scene?scene.sr+': '+scene.t:'Escolha uma cena',go:'#repertorio'});
-  if(w===2||w===4)out.push({k:'musica',t:'Música da semana (20 min)',s:song?song.t+(song.a?' · '+song.a:''):'Escolha uma música',go:'#repertorio'});
-  const nx=ABC.find(v=>!P().abc[v.id]);
-  if(w>=1&&w<=5&&nx)out.push({k:'abc',t:'Aula em vídeo ABC Fluent (10 min)',s:nx.t,vid:nx.id});
-  if(w>=1&&w<=5)out.push({k:'passiva',t:'Escuta passiva',s:'Sua playlist "Ingles" no trânsito ou em casa',href:'https://open.spotify.com/playlist/4w8XU9ERfcy0hYYtRCK4ZZ'});
-  if(w===6)out.push({k:'imersao',t:'Imersão (1h)',s:'1 episódio com legenda em inglês + gravar 2 min resumindo',go:'#gravar'});
-  if(w===0){out.push({k:'leitura',t:'Leitura e revisão (30 min)',s:'10 páginas de livro graduado + caderno de padrões',go:'#plano'});
-    out.push({k:'revisao',t:'Revisar cartões',s:dueN+' cartões esperando',go:'#revisar'})}
-  if(w===0&&isLastSunday(d))out.push({k:'teste',t:'Mini-teste do mês (20 min)',s:'Escuta, fala, leitura e cartões',go:'#plano'});
-  {const lb=P().lastBackup;if(!lb||diffDays(lb,today())>=7)out.push({k:'backup',t:'Guardar cópia do progresso (1 min)',s:'Para não perder sua sequência se trocar de celular',go:'#plano'})}
-  const t=today();
-  for(const L of LESSONS){const st=P().lessonStart[L.id];if(!st)continue;
-    for(const [n,txt] of REV){if(addDays(st,n)===t)out.push({k:'rev-'+L.id+'-'+n,t:L.title+': '+txt.split(':')[0],s:txt.split(': ')[1],go:'#licoes',lesson:L.id})}}
-  return out;
-}
-function streak(){
-  let n=0,d=today();const has=x=>xpOf(x)>0||(S.days[x]&&Object.entries(S.days[x]).some(([k,v])=>k!=='xp'&&v));
-  if(!has(d))d=addDays(d,-1);
-  while(has(d)){n++;d=addDays(d,-1)}return n;
-}
-
-/* ---------- render ---------- */
-const ICONS={hoje:'<path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/><circle cx="12" cy="12" r="4"/>',licoes:'<path d="M4 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H4zM20 5h-5a3 3 0 0 0-3 3"/><path d="M20 5v13h-6"/>',revisar:'<rect x="3" y="6" width="14" height="12" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v10"/>',gravar:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',repertorio:'<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>',plano:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'};
-const TABS=[['hoje','Hoje'],['licoes','Lições'],['revisar','Revisar'],['gravar','Gravar'],['repertorio','Repertório'],['plano','Plano']];
-$('#tabs').innerHTML=TABS.map(([k,l])=>`<a href="#${k}" data-k="${k}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICONS[k]}</svg>${l}</a>`).join('');
-let openLesson=null,flipped=false,seg='s';
-
-function route(){
-  const h=(location.hash||'#hoje').slice(1);const k=TABS.some(t=>t[0]===h)?h:'hoje';
-  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+k));
-  document.querySelectorAll('#tabs a').forEach(a=>a.classList.toggle('on',a.dataset.k===k));
-}
-const SONG_STEPS=['Ouça a música inteira sem letra. Anote as palavras que reconheceu.','Ouça de novo lendo a letra (no Spotify ou no YouTube). Marque as palavras que soam diferente do escrito.','Cante junto com a letra na tela, prestando atenção nas palavras que se juntam.','Repita só o refrão até cantar junto: toque duas vezes no lado esquerdo do vídeo para voltar 10 segundos.','Cante sem a letra. Onde travar, volte só aquele trecho.','Anote 3 padrões no caderno (aba Plano).'];
-const SCENE_STEPS=['Assista com legenda em português para entender a história.','Assista com legenda em inglês.','Assista sem legenda e escreva o que ouvir.','Compare com a legenda e marque o que não ouviu.','Shadowing: pause a cada fala e repita igual ao ator, 5 vezes.','Anote em Repertório › Cenas quanto % você entendeu sem legenda.'];
-function vidBtns(kind,id,q){
-  const v=VID(kind,id);
-  return `<div class="row" style="margin-top:8px">${v?`<button class="p" data-yplay="${kind}:${id}">▶ Tocar aqui</button><button class="g" style="min-height:36px;font-size:13px" data-setyt="${kind}:${id}" data-q="${esc(q)}">Trocar vídeo</button>`:`<button class="p" data-setyt="${kind}:${id}" data-q="${esc(q)}">Escolher o vídeo</button>`}</div>${v?'':'<p class="mute small">Toque em "Escolher o vídeo": o YouTube abre a busca. Copie o link do vídeo que você quer (Compartilhar › Copiar link) e cole aqui. Ele fica salvo e passa a tocar dentro do app.</p>'}`;
-}
-function songBtns(song){
-  if(!song)return '';
-  return vidBtns('s',song.id,song.t+' '+song.a+' lyrics')+`<p class="mute small">No tocador: "Devagar" deixa mais lento; "Início do trecho" e "Fim do trecho" repetem só uma parte, como o refrão.</p>`;
-}
-function detail(t){
-  const song=curSong(),scene=curScene();
-  if(t.k==='musica')return song?`<b>${esc(song.t)}</b> · ${esc(song.a)}${song.why?`<div class="mute small">${esc(song.why)}</div>`:''}${songBtns(song)}<div class="row" style="margin-top:8px"><button class="s" data-seg="${song.id}|Refrão">${P().seg[song.id+'|Refrão']?'▶ Tocar só o refrão':'Marcar o refrão'}</button></div><ol>${SONG_STEPS.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`:'Escolha uma música em Repertório.';
-  if(t.k==='cena')return scene?`<b>${esc(scene.sr)}: ${esc(scene.t)}</b> <span class="mute small">${esc(scene.ep)}</span>${vidBtns('c',scene.id,scene.q)}<ol>${SCENE_STEPS.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`:'Escolha uma cena em Repertório.';
-  if(t.k==='revisao')return `<p>Para cada cartão: leia o português, fale a frase em inglês em voz alta, vire e diga se lembrou. Leva uns 10 minutos.</p><button class="p" data-go="#revisar">Revisar agora</button>`;
-  if(t.k==='abc')return `<p>Assista à próxima aula do curso ABC Fluent (Nível 0). Repita em voz alta o que o professor pedir. Quando terminar, marque o ✓: a próxima aula aparece amanhã.</p><button class="p" data-yplay="v:${t.vid}">▶ Assistir aqui</button>`;
-  if(t.k==='passiva')return `<p>Deixe sua playlist tocando enquanto faz outra coisa. Não precisa prestar atenção: é para o ouvido se acostumar.</p><a class="tag y" href="${t.href}">Abrir playlist no Spotify</a>`;
-  if(t.k==='imersao')return `<p>Assista a 1 episódio inteiro com legenda em inglês. Depois grave 2 minutos contando o que aconteceu.</p><button class="p" data-go="#gravar">Ir para Gravar</button>`;
-  if(t.k==='leitura')return `<p>Leia 10 páginas de um livro graduado e releia seu caderno de padrões.</p><button class="g" data-go="#plano">Abrir caderno</button>`;
-  if(t.k==='backup')return `<p>Toque em "Copiar meu progresso" na aba Plano e mande o texto para você mesma no WhatsApp. Se trocar de celular, é só colar.</p><button class="p" data-go="#plano">Ir para Plano</button>`;
-  if(t.k==='teste')return `<p>Faça os 4 testes e anote os números.</p><button class="p" data-go="#plano">Fazer o mini-teste</button>`;
-  return `<p>${esc(t.s)}</p><button class="g" data-go="${t.go}" ${t.lesson?`data-lesson="${t.lesson}"`:''}>Abrir a lição</button>`;
-}
-function render(){
-  const d=new Date();
-  $('#today').textContent=d.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});
-  const h=d.getHours();$('#hello').textContent=(h<12?'Bom dia':h<18?'Boa tarde':'Boa noite')+', Rayssa';
-  const tasks=tasksFor(),dd=dayDoc();const done=tasks.filter(t=>dd[t.k]).length;
-  const xp=xpOf(today()),g=goal();
-  $('#ring').style.setProperty('--p',Math.min(100,Math.round(xp/g*100)));
-  $('#ringN').textContent=xp;$('#ringS').textContent='de '+g+' XP';
-  const stv=streak();$('#stStreak').textContent=stv;$('#stStreak').classList.toggle('off',!xpOf(today()));
-  const tx=totalXp();$('#stXp').textContent=tx;$('#stLvl').textContent='XP · nível '+level(tx);
-  {const t0=today(),dow=(new Date().getDay()+6)%7;let h='';for(let i=0;i<7;i++){const dd2=addDays(t0,i-dow),x=xpOf(dd2);h+=`<div>${['S','T','Q','Q','S','S','D'][i]}<i class="${x>=g?'ok':x>0?'part':''} ${dd2===t0?'today':''}">${x>=g?'✓':''}</i></div>`}$('#week').innerHTML=h}$('#stDue').textContent=dueList().length;
-  const first=tasks.findIndex(t=>!dd[t.k]);
-  $('#tasks').innerHTML=tasks.map((t,i)=>`<div class="task2 ${dd[t.k]?'done':''}"><button class="chk ${dd[t.k]?'on':''}" data-task="${t.k}" aria-label="Marcar ${esc(t.t)} como feito">${dd[t.k]?'✓':''}</button><details ${i===first?'open':''}><summary><span class="n">PASSO ${i+1}</span><div class="tt" style="font-weight:600">${esc(t.t)}</div><div class="mute small">${esc(t.s)}</div></summary><div class="det">${detail(t)}</div></details></div>`).join('')||'<p class="mute">Nada para hoje.</p>';
-  $('#howBox').classList.toggle('hide',!!P().howHidden);
-  const song=curSong(),scene=curScene();
-  const lessonNow=LESSONS.find(L=>P().lessonStart[L.id]&&lessonPct(L)<100)||LESSONS.find(L=>!P().lessonStart[L.id]);
-  $('#now').innerHTML=[
-    song?`<div class="card"><span class="tag">Música da semana</span><h3>${esc(song.t)}</h3><p class="mute small">${esc(song.a)} ${song.why?'· '+esc(song.why):''}</p><div class="row"><a class="tag y" href="${sp(song.t+' '+song.a)}">Spotify</a><a class="tag k" href="${yt(song.t+' '+song.a+' lyrics')}">Letra no YouTube</a></div></div>`:'',
-    false?`<div class="card"><span class="tag">Cena da semana</span><h3>${esc(scene.sr)}: ${esc(scene.t)}</h3><p class="mute small">${esc(scene.ep)} · ${esc(scene.why)}</p><a class="tag y" href="${yt(scene.q)}">Buscar no YouTube</a></div>`:'',
-    lessonNow?`<div class="card"><span class="tag">Lição</span><h3>${esc(lessonNow.title)}</h3><p class="mute small">${esc(lessonNow.sub)}</p><div class="bar"><i style="width:${lessonPct(lessonNow)}%"></i></div><button class="g" style="margin-top:10px" data-go="#licoes" data-lesson="${lessonNow.id}">Continuar</button></div>`:''
-  ].join('');
-  renderLessons();renderAbc();renderFlash();renderAllCards();renderRepertoire();renderPlan();renderRecs();renderPhraseOptions();
-}
-function lessonSteps(L){let n=0;L.parts.forEach(p=>n+=p.steps.length);return n}
-function lessonPct(L){let n=0,d=0;L.parts.forEach((p,pi)=>p.steps.forEach((s,i)=>{n++;if(P().steps[L.id+':'+pi+':'+i])d++}));return n?Math.round(d/n*100):0}
-function renderLessons(){
-  $('#lessonList').innerHTML=LESSONS.map(L=>`<button class="card" style="text-align:left;display:block;min-height:0;font-weight:400;${openLesson===L.id?'outline:2px solid var(--red)':''}" data-lesson="${L.id}"><span class="tag">${lessonPct(L)}%</span><h3>${esc(L.title)}</h3><span class="mute small">${esc(L.sub)}</span></button>`).join('');
-  const L=LESSONS.find(x=>x.id===openLesson);if(!L){$('#lesson').innerHTML='<p class="mute" style="margin-top:16px">Toque numa lição para abrir os passos.</p>';return}
-  const song=SONGS.find(s=>s.id===L.song),scene=SCENES.find(s=>s.id===L.scene),st=P().lessonStart[L.id];
-  let h=`<div class="card" style="margin-top:16px"><h2 style="margin-top:0">${esc(L.title)}: ${esc(L.sub)}</h2><p>${esc(L.intro)}</p>
-  ${songBtns(song)}<div class="row" style="margin-top:8px">${L.doc?`<a class="tag k" href="${L.doc}">Lição completa em texto</a>`:''}</div>
-  <p class="mute small">${st?'Começou em '+st.split('-').reverse().join('/')+'. As revisões dos dias 2, 4, 7 e 14 aparecem sozinhas em Hoje.':''}</p>
-  ${st?'':`<button class="p" data-start="${L.id}">Começar esta lição hoje</button>`}`;
-  L.parts.forEach((p,pi)=>{h+=`<h3>${esc(p.h)}</h3><ul class="steps">`+p.steps.map((s,i)=>{const k=L.id+':'+pi+':'+i,on=P().steps[k];return `<li><button class="chk ${on?'on':''}" data-step="${k}" aria-label="Passo feito">${on?'✓':''}</button><span style="padding-top:10px;${on?'color:var(--mute)':''}">${esc(s)}</span></li>`}).join('')+'</ul>'});
-  if(L.links.length)h+=`<h3>Como o inglês liga as palavras</h3><table class="stack"><thead><tr><th>Trecho</th><th>Como soa</th><th>Padrão</th><th></th></tr></thead><tbody>${L.links.map((r,i)=>`<tr><td><b>${esc(r[0])}</b></td><td>"${esc(r[1])}"</td><td>${esc(r[2])}</td><td><div class="row"><button class="g tts" data-say="${esc(r[0])}">Voz modelo</button>${i<(L.songLinks||0)?`<button class="s" data-seg="${song.id}|${esc(r[0])}">${P().seg[song.id+'|'+r[0]]?'▶ Na música':'Marcar na música'}</button>`:''}</div></td></tr>`).join('')}</tbody></table><p class="mute small">"Voz modelo" lê a frase com uma voz do app. "Na música" toca só aquele pedaço da música original. Na primeira vez você marca onde ele começa e termina.</p>`;
-  h+=`<h3>Chunks desta lição</h3><table class="stack"><thead><tr><th>Inglês</th><th>Português</th><th></th></tr></thead><tbody>${L.cards.map(id=>{const c=CARDS.find(x=>x.id===id);return `<tr><td><b>${esc(c.en)}</b></td><td>${esc(c.pt)}</td><td><div class="row"><button class="g tts" data-say="${esc(c.en)}">Voz modelo</button>${false?`<button class="s" data-seg="${song.id}|${esc(c.en)}">${P().seg[song.id+'|'+c.en]?'▶ Na música':'Marcar na música'}</button>`:''}<button class="g" data-train="${esc(c.en)}">Treinar</button></div></td></tr>`}).join('')}</tbody></table>
-  <h3>Fala final (5 min)</h3><p>${esc(L.speak)}</p><ul class="steps">${L.checks.map((c,i)=>{const k=L.id+':chk:'+i,on=P().steps[k];return `<li><button class="chk ${on?'on':''}" data-step="${k}">${on?'✓':''}</button><span style="padding-top:10px">${esc(c)}</span></li>`}).join('')}</ul>
-  <button class="p" data-go="#gravar" data-prompt="${L.id}">Gravar a fala final</button>
-  <h3>Revisões</h3>${REV.map(([n,t])=>`<p class="small">${st?'<b>'+addDays(st,n).split('-').reverse().slice(0,2).join('/')+'</b> · ':''}${esc(t)}</p>`).join('')}</div>`;
-  $('#lesson').innerHTML=h;
-}
-function renderAbc(){
-  const n=ABC.filter(v=>P().abc[v.id]).length;
-  $('#abc').innerHTML=`<div class="bar" style="margin:12px 0"><i style="width:${n/ABC.length*100}%"></i></div><p class="small mute">${n} de ${ABC.length} assistidos</p>`+ABC.map((v,i)=>{const on=!!P().abc[v.id];return `<div class="task" style="grid-template-columns:44px minmax(0,1fr) auto"><button class="chk ${on?'on':''}" data-abc="${v.id}" aria-label="Assistido">${on?'✓':''}</button><div class="${on?'mute':''}"><b>${i+1}.</b> ${esc(v.t)}</div><button class="g" style="min-height:36px" data-yplay="v:${v.id}">▶ Assistir</button></div>`}).join('');
-}
-function renderFlash(){
-  const list=dueList(),c=list[0];
-  if(!c){$('#flash').innerHTML='<div><div class="en">Tudo revisado por hoje</div><p class="mute">Volte amanhã. Cartões novos entram 8 por dia.</p></div>';$('#flashBtns').innerHTML='';return}
-  const st=cardState(c.id);
-  $('#flash').innerHTML=`<div><span class="tag k">${esc(c.src||'Meu cartão')} · faltam ${list.length}</span><p class="pt" style="margin:18px 0">${esc(c.pt)}</p>${flipped?`<div class="en">${esc(c.en)}</div>`:'<p class="mute">Diga em inglês em voz alta, depois vire.</p>'}${st?'':'<p class="small mute">Cartão novo</p>'}</div>`;
-  $('#flashBtns').innerHTML=flipped?`<button class="s tts" data-say="${esc(c.en)}">Ouvir</button><button class="g" data-grade="0" data-id="${c.id}">Errei</button><button class="g" data-grade="1" data-id="${c.id}">Difícil</button><button class="p" data-grade="2" data-id="${c.id}">Lembrei</button>`:`<button class="p" id="flip">Virar cartão</button>`;
-}
-function renderAllCards(){
-  $('#allCards').innerHTML=allCards().map(c=>{const s=cardState(c.id);return `<tr><td><b>${esc(c.en)}</b></td><td>${esc(c.pt)}</td><td>${s?s.b+'/6':'novo'}</td><td>${s?esc(s.due.split('-').reverse().slice(0,2).join('/')):'—'}</td></tr>`}).join('');
-}
-function renderRepertoire(){
-  $('#segS').classList.toggle('on',seg==='s');$('#segC').classList.toggle('on',seg==='c');
-  $('#songs').classList.toggle('hide',seg!=='s');$('#scenes').classList.toggle('hide',seg!=='c');
-  const sung=SONGS.filter(s=>P().songs[s.id]===3).length;
-  $('#songs').innerHTML=`<p class="mute">Meta da fase 1: 12 músicas cantadas sem letra. Você está em <b>${sung}</b>. Só uma música por vez fica em "Estudando": ela vira a música da semana.</p><div class="bar y"><i style="width:${Math.min(100,sung/12*100)}%"></i></div>`+[1,2,3].map(ph=>`<h3>${ph===3?'Fases 3 e 4':'Fase '+ph}: ${ph===1?'lentas e claras':ph===2?'rápidas, palavras emendadas':'rap e fala corrida'}</h3><div class="card" style="padding:0 14px">`+SONGS.filter(s=>s.ph===ph).map(s=>{const lv=P().songs[s.id]||0;return `<div class="song"><div><b>${esc(s.t)}</b> <span class="mute small">${esc(s.a)}</span>${s.why?`<div class="small mute">${esc(s.why)}</div>`:''}<div class="row" style="margin-top:4px;gap:6px">${VID('s',s.id)?`<button class="p" style="min-height:32px;padding:2px 10px;font-size:13px" data-yplay="s:${s.id}">▶ Tocar</button>`:`<button class="g" style="min-height:32px;padding:2px 10px;font-size:13px" data-setyt="s:${s.id}" data-q="${esc(s.t+' '+s.a+' lyrics')}">Escolher vídeo</button>`}<a class="tag y" href="${sp(s.t+' '+s.a)}">Spotify</a><a class="tag k" href="${yt(s.t+' '+s.a+' lyrics')}">Letra</a></div></div><div class="lv" role="group" aria-label="Nível">${LV.map((l,i)=>`<button class="${lv===i?'on':''}" data-song="${s.id}" data-lv="${i}" title="${l}">${['Fila','Estudo','Letra','De cor'][i]}</button>`).join('')}</div></div>`}).join('')+'</div>').join('');
-  $('#scenes').innerHTML=`<p class="mute">Cada cena: 5 passadas e shadowing. Anote quanto entendeu sem legenda na primeira vez e depois de treinar.</p>`+SCENES.map(s=>{const v=P().scenes[s.id]||{};return `<div class="card" style="margin-bottom:10px"><div class="row" style="justify-content:space-between"><div><span class="tag">Fase ${s.ph}</span> <b>${esc(s.sr)}</b> · ${esc(s.t)} <span class="mute small">${esc(s.ep)}</span><div class="small mute">${esc(s.why)}</div></div></div>${vidBtns('c',s.id,s.q)}<div class="row" style="margin-top:10px"><div class="lv">${SC_LV.map((l,i)=>`<button class="${(v.lv||0)===i?'on':''}" data-scene="${s.id}" data-lv="${i}">${l}</button>`).join('')}</div><label class="row small" style="gap:6px">Entendi<input style="width:84px" type="number" min="0" max="100" inputmode="numeric" data-pct="${s.id}" value="${v.pct??''}">%</label></div></div>`}).join('');
-}
-function renderGoal(){const G=[[30,'Leve'],[50,'Normal'],[80,'Puxado'],[120,'Intenso']];$('#goalSeg').innerHTML=G.map(([v,l])=>`<button class="${goal()===v?'on':''}" data-goal="${v}">${l}<br><small>${v} XP</small></button>`).join('')}
-function renderPlan(){renderGoal();
-  const cur=P().phase,sung=SONGS.filter(s=>P().songs[s.id]===3).length,learned=Object.values(S.cards).filter(s=>s.b>=4).length;
-  const listen=Math.max(0,...Object.values(S.tests).map(t=>+t.listen||0));
-  $('#phases').innerHTML=PHASES.map(p=>{const on=p.n===cur;const bars=[['Músicas de cor',sung,p.target.songs],['Cartões aprendidos',learned,p.target.cards],['Escuta no mini-teste %',listen,p.target.listen]];
-    return `<div class="card" style="${on?'border:2px solid var(--red)':''}"><span class="tag ${on?'':'k'}">${esc(p.m)}</span><h3>${p.n}. ${esc(p.name)}</h3><p class="small"><b>${esc(p.focus)}.</b> ${esc(p.mat)}</p><ul class="small" style="padding-left:18px">${p.goals.map(g=>`<li>${esc(g)}</li>`).join('')}</ul>${on?bars.map(([l,v,t])=>`<div class="small row" style="justify-content:space-between"><span>${l}</span><b>${v}/${t}</b></div><div class="bar" style="margin-bottom:6px"><i style="width:${Math.min(100,v/t*100)}%"></i></div>`).join(''):`<button class="g" data-phase="${p.n}">Estou nesta fase</button>`}</div>`}).join('');
-  $('#routine').innerHTML=ROUTINE.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('');
-  $('#tCards').textContent='Cartões aprendidos agora: '+learned;
-  const ts=Object.entries(S.tests).sort((a,b)=>a[0]<b[0]?-1:1);
-  $('#tHist').innerHTML=ts.length?ts.map(([d,t])=>`<div class="small" style="margin-bottom:8px"><b>${esc(d.split('-').reverse().join('/'))}</b> · escuta ${esc(t.listen)}% · travou ${esc(t.stuck)}x · ${esc(t.read)} palavras novas/pág · ${esc(t.cards)} cartões<div class="bar y"><i style="width:${Math.min(100,+t.listen||0)}%"></i></div></div>`).join(''):'<p class="mute small">Nenhum mini-teste ainda.</p>';
-  const ns=Object.entries(S.notes).sort((a,b)=>a[0]<b[0]?1:-1);
-  $('#pList').innerHTML=ns.length?ns.map(([k,n])=>`<div class="task" style="grid-template-columns:minmax(0,1fr) auto"><div><b>${esc(n.p)}</b><div class="mute small">${esc(n.e)}</div></div><button class="g" data-delnote="${k}" aria-label="Apagar">Apagar</button></div>`).join(''):'<p class="mute small">Ainda vazio. Exemplos para começar: If I were ___, I would ___ · I don\'t feel like ___ing · That\'s what ___ are supposed to do.</p>';
-}
-function renderRecs(){
-  const rs=Object.entries(S.recs).sort((a,b)=>a[0]<b[0]?1:-1);
-  $('#recs').innerHTML=rs.length?rs.map(([k,r])=>`<div class="card"><b class="small">${esc(r.label)}</b><div class="mute small">${esc(new Date(r.at).toLocaleString('pt-BR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}))}</div>${r.asset?`<audio controls preload="none" src="/_blob/${encodeURIComponent(r.asset)}"></audio>`:(localUrls[k]?`<audio controls src="${localUrls[k]}"></audio>`:'<p class="mute small">Áudio só ficou no aparelho onde foi gravado.</p>')}</div>`).join(''):'<p class="mute">Nenhuma gravação ainda. Sua primeira vira a referência para comparar daqui a um mês.</p>';
-}
-let phraseKey='';
-function renderPhraseOptions(){
-  const sel=$('#phrase'),v=sel.value;const opts=allCards().map(c=>`<option value="${esc(c.en)}">${esc(c.en)}</option>`).join('');
-  if(phraseKey!==opts){sel.innerHTML=opts;phraseKey=opts;if(v)sel.value=v}
-}
+const save=saveLocal;
 const localUrls={};
 
+/* ---------- XP e dias ---------- */
+function dayDoc(){const t=today();S.days[t]??={};return S.days[t]}
+const goal=()=>P().goal||50;
+const xpOf=d=>(S.days[d]&&S.days[d].xp)||0;
+const totalXp=()=>Object.values(S.days).reduce((t,d)=>t+(d.xp||0),0);
+const level=x=>Math.floor(Math.sqrt(x/40))+1;
+function toast(t,sub){const el=document.createElement('div');el.className='toast';el.innerHTML=esc(t)+(sub?`<small>${esc(sub)}</small>`:'');document.body.appendChild(el);setTimeout(()=>el.remove(),3200)}
+function addXp(n){const dd=dayDoc(),b=dd.xp||0;dd.xp=Math.max(0,b+n);save();if(b<goal()&&dd.xp>=goal())setTimeout(()=>toast('Meta do dia batida!',streak()+' dias seguidos'),300)}
+function streak(){let n=0,d=today();const has=x=>xpOf(x)>0;if(!has(d))d=addDays(d,-1);while(has(d)){n++;d=addDays(d,-1)}return n}
+
+/* ---------- cartões ---------- */
+const allCards=()=>CARDS.concat(Object.values(S.mycards||{}));
+function dueList(){const t=today(),list=allCards();const due=list.filter(c=>S.cards[c.id]&&S.cards[c.id].due<=t);const intro=Object.values(S.cards).filter(s=>s.first===t).length;const unlocked=new Set(LESSONS.filter(L=>P().lessonDone[L.id]||P().lessonStart[L.id]).flatMap(L=>L.cards));const fresh=list.filter(c=>!S.cards[c.id]&&(unlocked.has(c.id)||c.id.startsWith('m'))).slice(0,Math.max(0,NEW_PER_DAY-intro));return due.concat(fresh)}
+function grade(id,g){const t=today();const s=Object.assign({b:0,first:t},S.cards[id]||{});if(g===0)s.b=1;else if(g===1)s.b=Math.max(1,s.b);else s.b=Math.min(6,s.b+1);s.due=addDays(t,g===0?1:INTERVALS[s.b]);s.last=t;S.cards[id]=s;addXp(g===2?3:1)}
+
+/* ---------- lições ---------- */
+const curLesson=()=>LESSONS.find(L=>!P().lessonDone[L.id]);
+const VIDK=(k,id)=>P().yt[k+':'+id]||DEFAULT_YT[k+':'+id]||'';
+function nextAbc(){return ABC.find(v=>!P().abc[v.id])}
+
+/* ---------- trilha de hoje ---------- */
+const IC={rev:'<rect x="3" y="6" width="14" height="12" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v10"/>',song:'<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>',video:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3z"/>',mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>'};
+function nodes(){
+  const dd=dayDoc(),w=new Date().getDay(),out=[];
+  const due=dueList().length;
+  if(due||dd.revisao)out.push({k:'revisao',ic:'rev',l:'Revisar palavras',s:dd.revisao?'Feito':due+' cartões'});
+  const L=curLesson(),Ld=LESSONS.find(x=>P().lessonDone[x.id]===today());
+  if(Ld)out.push({k:'licao',ic:'song',l:Ld.title,s:Ld.sub,done:true});
+  else if(L)out.push({k:'licao',ic:'song',l:L.title,s:L.sub});
+  const nx=nextAbc();
+  if(w>=1&&w<=5&&(nx||dd.abc))out.push({k:'abc',ic:'video',l:'Aula ABC Fluent',s:dd.abc?'Feito':nx.t});
+  for(const X of LESSONS){const st=P().lessonDone[X.id];if(!st)continue;for(const n of [2,6,13])if(addDays(st,n)===today())out.push({k:'rev-'+X.id,ic:'star',l:'Revisão rápida',s:X.sub,lesson:X.id})}
+  out.forEach(n=>{if(n.done===undefined)n.done=!!dd[n.k]});
+  return out;
+}
+function renderHome(){
+  const h=new Date().getHours();$('#hello').textContent=(h<12?'Bom dia':h<18?'Boa tarde':'Boa noite')+', Rayssa';
+  const xp=xpOf(today()),g=goal(),st=streak();
+  $('#stStreak').textContent=st;$('#fl').classList.toggle('off',!xp);$('#stXp').textContent=totalXp();
+  $('#goalTxt').textContent=Math.min(xp,g)+'/'+g+' XP';$('#goalBar').style.width=Math.min(100,xp/g*100)+'%';
+  const t0=today(),dow=(new Date().getDay()+6)%7;let wk='';for(let i=0;i<7;i++){const d=addDays(t0,i-dow),x=xpOf(d);wk+=`<div>${['S','T','Q','Q','S','S','D'][i]}<i class="${x>=g?'ok':x>0?'part':''} ${d===t0?'t':''}">${x>=g?'✓':''}</i></div>`}$('#week').innerHTML=wk;
+  const ns=nodes();const first=ns.findIndex(n=>!n.done);
+  $('#path').innerHTML=ns.map((n,i)=>`<button class="node ${n.done?'done':''} ${i%4===1?'l1':i%4===3?'r1':''}" data-node="${n.k}" ${n.lesson?`data-lesson="${n.lesson}"`:''}>${i===first?'<span class="go">COMEÇAR</span>':''}<span class="b"><svg viewBox="0 0 24 24">${n.done?'<path d="M5 12l5 5 9-10"/>':IC[n.ic]}</svg></span><span class="l">${esc(n.l)}</span><span class="s">${esc(n.s)}</span></button>`).join('');
+  const all=ns.length&&first<0;
+  $('#extra').innerHTML=all?`<div class="donebox"><h2>Tudo feito hoje!</h2><p class="mute">Quer treinar mais um pouco?</p><div class="row" style="justify-content:center">${curLesson()?'<button class="p" data-extra="licao">Próxima lição</button>':''}${nextAbc()?'<button data-extra="abc">Mais uma aula</button>':''}</div></div>`:'';
+}
+
+/* ---------- motor de atividade (um passo por tela) ---------- */
+let A=null;
+function openAct(steps,onEnd){A={steps,i:0,onEnd};$('#act').classList.remove('hide');document.body.style.overflow='hidden';showStep()}
+function closeAct(){killYt();A=null;$('#act').classList.add('hide');document.body.style.overflow='';render()}
+function showStep(){
+  killYt();const st=A.steps[A.i];
+  $('#actProg').style.width=(A.i/A.steps.length*100)+'%';
+  $('#actFoot').className='';$('#actFb').classList.add('hide');
+  $('#actBody').innerHTML=st.html();$('#actBody').scrollTop=0;
+  const nb=$('#actNext');nb.textContent=st.next||'Continuar';nb.className='p';nb.disabled=false;nb.classList.toggle('hide',!!st.noNext);
+  st.after&&st.after();
+}
+function nextStep(){if(!A)return;A.i++;if(A.i>=A.steps.length){const f=A.onEnd;A.i=A.steps.length-1;f&&f();}else showStep()}
+$('#actNext').addEventListener('click',()=>{const st=A&&A.steps[A.i];if(st&&st.onNext){if(st.onNext()===false)return}nextStep()});
+$('#actX').addEventListener('click',closeAct);
+function endScreen(title,xp,sub){A.steps=[{html:()=>`<div class="end"><h1>${esc(title)}</h1><div class="xp">+${xp} XP</div><p class="mute">${esc(sub||'')}</p></div>`,next:'Continuar',onNext:()=>{closeAct();return false}}];A.i=0;showStep();$('#actProg').style.width='100%'}
+
+/* ---------- YouTube ---------- */
+let ytReady=false,ytP=null,loopA=null,loopB=null,ytQ=null,segKey=null;
+window.onYouTubeIframeAPIReady=()=>{ytReady=true;if(ytQ){const q=ytQ;ytQ=null;mountYt(...q)}};
+(()=>{const t=document.createElement('script');t.src='https://www.youtube.com/iframe_api';document.head.appendChild(t)})();
+function killYt(){try{ytP&&ytP.destroy()}catch(e){}ytP=null;loopA=loopB=null;segKey=null}
+function mountYt(vid,seg,key){
+  if(!$('#ytbox'))return;
+  if(!ytReady){ytQ=[vid,seg,key];return}
+  segKey=key||null;loopA=seg?seg.a:null;loopB=seg?seg.b:null;
+  ytP=new YT.Player('ytbox',{videoId:vid,playerVars:{playsinline:1,rel:0,start:seg?Math.floor(seg.a):0},events:{onReady:e=>{if(seg){e.target.seekTo(seg.a,true);e.target.playVideo()}}}});
+}
+setInterval(()=>{try{if(ytP&&loopA!=null&&loopB!=null&&ytP.getCurrentTime()>=loopB)ytP.seekTo(loopA,true)}catch(e){}},250);
+const fmt=x=>Math.floor(x/60)+':'+pad(Math.floor(x%60));
+const cur=()=>{try{return ytP.getCurrentTime()}catch(e){return 0}};
+function ctlHtml(withSeg){return `<div class="ctl"><button data-rate="0.75">Devagar</button><button data-rate="1" class="on">Normal</button>${withSeg?'<button data-mark="a">Começou</button><button data-mark="b">Acabou</button>':''}</div><p class="small mute" id="segMsg"></p>`}
+function ytId(u){u=(u||'').trim();const m=u.match(/(?:v=|youtu\.be\/|shorts\/|embed\/|live\/)([\w-]{11})/);return m?m[1]:(/^[\w-]{11}$/.test(u)?u:'')}
+function chooseVideo(song,after){window.open(yt(song.t+' '+song.a+' lyrics'),'_blank');setTimeout(()=>{const id=ytId(prompt('Copie o link do vídeo no YouTube (Compartilhar › Copiar link) e cole aqui:')||'');if(id){P().yt['s:'+song.id]=id;save();after&&after()}},400)}
+function videoBlock(song,segLabel){
+  const v=VIDK('s',song.id);
+  if(!v)return `<div class="tip">Primeiro, escolha o vídeo desta música no YouTube. É só uma vez.</div><button class="p" data-choose="${song.id}">Escolher o vídeo</button>`;
+  const seg=segLabel?P().seg[song.id+'|'+segLabel]:null;
+  return `<div class="ytwrap"><div id="ytbox"></div></div>${ctlHtml(!!segLabel)}${segLabel?`<div class="tip">${seg?'Tocando só esse trecho, repetindo. Para ajustar, toque Começou e Acabou de novo.':'Dê play. Quando esse trecho começar, toque <b>Começou</b>. Quando acabar, toque <b>Acabou</b>. O app guarda e da próxima vez toca só ele.'}</div>`:''}`;
+}
+function mountFor(song,segLabel){const v=VIDK('s',song.id);if(v)setTimeout(()=>mountYt(v,segLabel?P().seg[song.id+'|'+segLabel]:null,segLabel?song.id+'|'+segLabel:null),0)}
+
 /* ---------- voz ---------- */
-let tts=null,dict=null,assets=null;
-const phrase=()=>($('#phraseFree').value.trim()||$('#phrase').value);
-async function say(text,rate){
-  if(!tts){$('#ttsNote').textContent='O áudio de modelo não está disponível nesta tela. Use o YouGlish ou a cena original.';return}
-  try{await tts.speak(text,{language:'en',rate:rate||1})}catch(e){if(e?.code==='not_granted')$('#ttsNote').textContent='Voz desligada nesta conta.'}
-}
-function norm(s){return s.toLowerCase().replace(/[’']/g,"'").replace(/[^a-z' ]/g,' ').split(/\s+/).filter(Boolean)}
-function compare(target,heard){
-  const t=norm(target),h=norm(heard);const hs=new Set(h);let ok=0;
-  const html=t.map(w=>{const m=hs.has(w);if(m)ok++;return `<span class="${m?'w-ok':'w-no'}">${esc(w)}</span>`}).join(' ');
-  const pct=t.length?Math.round(ok/t.length*100):0;
-  $('#dictOut').innerHTML=`<p><b>${pct}%</b> das palavras reconhecidas. ${pct>=90?'Ótimo!':pct>=60?'Quase lá. Repita as sublinhadas.':'Ouça o modelo devagar e tente de novo.'}</p><p>${html}</p><p class="mute small">Ouvi: "${esc(heard)}"</p>`;
-}
-let heard='';
-$('#btnMic').addEventListener('click',()=>{
-  if(!dict){$('#dictOut').innerHTML='<p class="mute small">A conferência por voz funciona no Chrome. No celular, use "Gravar áudio" e compare ouvindo.</p>';return}
-  if(listening){dict.stop().catch(()=>{});return}
-  heard='';const target=phrase();
-  dict.start().catch(e=>{$('#dictOut').innerHTML='<p class="mute small">Microfone não liberado.</p>'});
-  $('#dictOut').innerHTML='<p class="mute">Ouvindo… fale a frase e toque de novo para parar.</p>';
-  $('#btnMic').dataset.target=target;
-});
-let listening=false;
-$('#btnHear').addEventListener('click',()=>say(phrase(),1));
-$('#btnSlow').addEventListener('click',()=>say(phrase(),0.75));
+let tts=null;
+async function say(text,rate){if(!tts)return;try{await tts.speak(text,{rate:rate||1})}catch(e){}}
 let mr=null,chunks=[];
 const idb=new Promise(res=>{try{const q=indexedDB.open('meu-ingles',1);q.onupgradeneeded=()=>q.result.createObjectStore('recs');q.onsuccess=()=>res(q.result);q.onerror=()=>res(null)}catch(e){res(null)}});
-async function idbPut(k,blob){const d=await idb;if(!d)return;d.transaction('recs','readwrite').objectStore('recs').put(blob,k)}
-async function idbLoad(){const d=await idb;if(!d)return;const keys=await new Promise(r=>{const q=d.transaction('recs').objectStore('recs').getAllKeys();q.onsuccess=()=>r(q.result)});for(const k of keys){const b=await new Promise(r=>{const q=d.transaction('recs').objectStore('recs').get(k);q.onsuccess=()=>r(q.result)});if(b)localUrls[k]=URL.createObjectURL(b)}renderRecs()}
+async function idbPut(k,b){const d=await idb;if(d)d.transaction('recs','readwrite').objectStore('recs').put(b,k)}
+async function idbLoad(){const d=await idb;if(!d)return;const keys=await new Promise(r=>{const q=d.transaction('recs').objectStore('recs').getAllKeys();q.onsuccess=()=>r(q.result)});for(const k of keys){const b=await new Promise(r=>{const q=d.transaction('recs').objectStore('recs').get(k);q.onsuccess=()=>r(q.result)});if(b)localUrls[k]=URL.createObjectURL(b)}renderMe()}
 idbLoad();
-async function saveRec(blob){const k='r_'+Date.now();localUrls[k]=URL.createObjectURL(blob);S.recs[k]={label:phrase(),at:new Date().toISOString()};addXp(10);mark(new Date().getDay()===6?'imersao':'gravou',true,true);await idbPut(k,blob);saveLocal();render()}
-$('#btnRec').addEventListener('click',async()=>{
+let recLabel='',recBtn=null;
+async function saveRec(blob){const k='r_'+Date.now();localUrls[k]=URL.createObjectURL(blob);S.recs[k]={label:recLabel,at:new Date().toISOString()};await idbPut(k,blob);addXp(5);save();
+  const box=recBtn&&recBtn.parentElement&&recBtn.parentElement.querySelector('.recout');if(box)box.innerHTML=`<audio controls src="${localUrls[k]}"></audio>`;renderMe()}
+async function toggleRec(btn,label){
   if(mr&&mr.state==='recording'){mr.stop();return}
+  recLabel=label;recBtn=btn;
   if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){$('#recFile').click();return}
-  try{const st=await navigator.mediaDevices.getUserMedia({audio:true});chunks=[];mr=new MediaRecorder(st);
-    mr.ondataavailable=e=>chunks.push(e.data);
-    mr.onstop=()=>{st.getTracks().forEach(t=>t.stop());$('#btnRec').textContent='Gravar áudio';saveRec(new Blob(chunks,{type:mr.mimeType}))};
-    mr.start();$('#btnRec').textContent='■ Parar gravação';
-  }catch(e){$('#recFile').click()}
-});
+  try{const st=await navigator.mediaDevices.getUserMedia({audio:true});chunks=[];mr=new MediaRecorder(st);mr.ondataavailable=e=>chunks.push(e.data);mr.onstop=()=>{st.getTracks().forEach(t=>t.stop());btn.textContent='Gravar de novo';saveRec(new Blob(chunks,{type:mr.mimeType}))};mr.start();btn.textContent='■ Parar';}catch(e){$('#recFile').click()}
+}
 $('#recFile').addEventListener('change',e=>{const f=e.target.files[0];if(f)saveRec(f);e.target.value=''});
-let tId=null;
-$('#btnTimer').addEventListener('click',()=>{
-  if(tId){clearInterval(tId);tId=null;$('#btnTimer').textContent='Começar 1 minuto';$('#timer').textContent='1:00';return}
-  let s=60;$('#btnTimer').textContent='Parar';
-  tId=setInterval(()=>{s--;$('#timer').textContent='0:'+pad(s);if(s<=0){clearInterval(tId);tId=null;$('#timer').textContent='Pronto!';$('#btnTimer').textContent='Começar 1 minuto'}},1000);
-});
-function setPrompt(id){const L=LESSONS.find(x=>x.id===id)||LESSONS.find(L=>P().lessonStart[L.id])||LESSONS[0];$('#freePrompt').textContent=L.title+': '+L.speak}
-setPrompt();
+const sayBtns=t=>`<button class="sm p" data-say="${esc(t)}">▶ Ouvir</button><button class="sm" data-slow="${esc(t)}">Devagar</button>`;
+const recBlock=label=>`<div><button class="sm" data-rec="${esc(label)}">● Gravar</button><div class="recout"></div></div>`;
 
-/* ---------- eventos ---------- */
+/* ---------- atividades ---------- */
+function actCards(){
+  const list=dueList().slice(0,10);if(!list.length){toast('Nenhum cartão para hoje');return}
+  let shown=false;
+  const steps=list.map(c=>({noNext:true,html:()=>`<div class="kicker">Como se diz em inglês?</div><div class="flip"><p class="big">${esc(c.pt)}</p><div id="ans" class="hide"><p class="big" style="color:var(--pkd)">${esc(c.en)}</p><div class="row" style="justify-content:center">${sayBtns(c.en)}</div></div><p class="mute small" id="hint">Fale em voz alta e depois toque em Mostrar.</p></div>
+    <div id="gbtn" class="hide"><p class="mute small" style="text-align:center">Você lembrou?</p><div class="row" style="justify-content:center"><button data-grade="0" data-id="${c.id}">Não</button><button data-grade="1" data-id="${c.id}">Mais ou menos</button><button class="ok" data-grade="2" data-id="${c.id}">Sim</button></div></div>
+    <button class="p" id="showAns" style="width:100%;margin-top:14px">Mostrar</button>`}));
+  openAct(steps,()=>{dayDoc().revisao=true;addXp(5);save();endScreen('Revisão feita!',5+list.length,'Os cartões voltam no dia certo para você não esquecer.')});
+}
+function actAbc(){
+  const v=nextAbc();if(!v)return;
+  openAct([{next:'Terminei a aula',html:()=>`<div class="kicker">AULA ABC FLUENT</div><h2>${esc(v.t)}</h2><div class="ytwrap"><div id="ytbox"></div></div><div class="tip">Assista e repita em voz alta tudo o que o professor pedir. Pode pausar quando quiser.</div>`,after:()=>mountYt(v.id,null,null)}],
+   ()=>{P().abc[v.id]=today();dayDoc().abc=true;addXp(15);save();endScreen('Aula concluída!',15,'Amanhã aparece a próxima.')});
+}
+function lessonSteps(L,quick){
+  const song=SONGS.find(s=>s.id===L.song),X=EXTRA[L.id]||{},cards=L.cards.map(id=>CARDS.find(c=>c.id===id)).slice(0,4);
+  const steps=[];
+  if(!quick){
+    steps.push({html:()=>`<div class="kicker">${esc(L.title.toUpperCase())}</div><h1>${esc(song.t)}</h1><p class="mute">${esc(song.a)}</p><p>${esc(L.intro)}</p><div class="tip">Hoje: ouvir a música, aprender ${L.links.length} trechos, repetir frases, um quiz rápido e falar 1 minuto.</div>`});
+    steps.push({html:()=>`<div class="kicker">OUÇA</div><h2>Ouça a música inteira</h2><p class="mute">Sem ler a letra. Só repare nas palavras que você reconhece.</p>${videoBlock(song)}`,after:()=>mountFor(song)});
+  }
+  L.links.forEach(r=>steps.push({html:()=>`<div class="kicker">TRECHO DA MÚSICA</div><p class="big">${esc(r[0])}</p><p class="sound">"${esc(r[1])}"</p><p class="mute">${esc(r[2])}</p><div class="row">${sayBtns(r[0])}</div>${videoBlock(song,r[0])}`,after:()=>mountFor(song,r[0])}));
+  steps.push({html:()=>`<div class="kicker">REFRÃO</div><h2>Cante junto com o refrão</h2><p class="mute">Repita 5 vezes. Na última, tente sem olhar a letra.</p>${videoBlock(song,'Refrão')}`,after:()=>mountFor(song,'Refrão')});
+  steps.push({html:()=>`<div class="kicker">SHADOWING</div><h2>Repita junto com a voz</h2><p class="mute">Toque e fale ao mesmo tempo, copiando o ritmo. Primeiro devagar, depois normal.</p>${cards.map(c=>`<div class="phr"><b>${esc(c.en)}</b><span class="mute small">${esc(c.pt)}</span><div class="row" style="margin-top:8px">${sayBtns(c.en)}</div></div>`).join('')}`});
+  if(!quick){
+    (X.quiz||[]).forEach(q=>{const ord=q[1].map((t,i)=>({t,i})).sort((a,b)=>(a.t.length*7+a.i*3)%5-(b.t.length*7+b.i*3)%5);
+      steps.push({noNext:false,next:'Verificar',html:()=>`<div class="kicker">QUIZ</div><h2>${esc(q[0])}</h2>${ord.map(o=>`<button class="opt" data-opt="${o.i}">${esc(o.t)}</button>`).join('')}`,
+        onNext:()=>{const sel=document.querySelector('.opt.sel');if(!sel)return false;if(A.checked){A.checked=false;return true}A.checked=true;const ok=+sel.dataset.opt===q[2];document.querySelectorAll('.opt').forEach(b=>{b.disabled=true;if(+b.dataset.opt===q[2])b.classList.add('good')});if(!ok)sel.classList.add('badc');else addXp(1);$('#actFoot').className=ok?'right':'wrong';$('#actFb').textContent=ok?'Isso aí!':'Resposta certa: '+q[1][q[2]];$('#actFb').classList.remove('hide');$('#actNext').textContent='Continuar';return false}});
+    });
+    steps.push({html:()=>`<div class="kicker">FALA LIVRE</div><h2>Fale por 1 minuto</h2><p>${esc(L.speak)}</p><div class="chips">${(X.chips||[]).map(c=>`<span>${esc(c)}</span>`).join('')}</div>${X.ex?`<p class="mute small" style="font-weight:800">Exemplo (ouça e depois faça o seu):</p><p><i>${esc(X.ex)}</i></p><div class="row">${sayBtns(X.ex)}</div>`:''}<div style="margin-top:14px">${recBlock(L.title+': fala livre')}</div>`});
+    if(X.read)steps.push({html:()=>`<div class="kicker">LEITURA</div><p style="font-size:20px;line-height:1.6">${esc(X.read)}</p><p class="mute small">${esc(X.gloss)}</p><div class="row">${sayBtns(X.read)}</div><div class="tip">Leia uma vez em silêncio e uma vez em voz alta, junto com a voz.</div>`});
+  }
+  return steps;
+}
+function actLesson(L){
+  L=L||curLesson();if(!L)return;P().lessonStart[L.id]??=today();save();
+  const song=SONGS.find(s=>s.id===L.song);if(!P().songs[song.id])P().songs[song.id]=1;
+  openAct(lessonSteps(L),()=>{P().lessonDone[L.id]=today();dayDoc().licao=true;addXp(20);save();endScreen('Lição concluída!',20,'Os cartões novos desta música já entram na sua revisão.')});
+}
+function actQuick(L){openAct(lessonSteps(L,true),()=>{dayDoc()['rev-'+L.id]=true;addXp(10);save();endScreen('Revisão concluída!',10,'')})}
+function actSong(song){openAct([{next:'Fechar',html:()=>`<div class="kicker">MÚSICA</div><h2>${esc(song.t)}</h2><p class="mute">${esc(song.a)}</p>${videoBlock(song,'Refrão')}<p class="small"><a href="${sp(song.t+' '+song.a)}">Abrir no Spotify</a></p>`,after:()=>mountFor(song,'Refrão')}],()=>closeAct())}
+
+/* ---------- abas ---------- */
+function renderSongs(){
+  $('#songs').innerHTML=[1,2,3].map(ph=>`<h3 style="margin:18px 0 4px">${ph===1?'Para começar':ph===2?'Um pouco mais rápidas':'Desafio: rap e fala rápida'}</h3><div class="card" style="padding:0 14px">`+SONGS.filter(s=>s.ph===ph).map(s=>{const k=P().songs[s.id]===3;return `<div class="song"><div><b>${esc(s.t)}</b><div class="mute small">${esc(s.a)}</div></div><div class="row" style="gap:6px"><button class="sm p" data-song="${s.id}">▶</button><button class="heart ${k?'on':''}" data-heart="${s.id}" aria-label="Sei cantar sem letra">${k?'♥':'♡'}</button></div></div>`}).join('')+'</div>').join('');
+}
+function renderMe(){
+  const tx=totalXp();$('#eStreak').textContent=streak();$('#eXp').textContent=tx;$('#eLvl').textContent=level(tx);
+  $('#goalSel').innerHTML=[[30,'Leve'],[50,'Normal'],[80,'Puxado'],[120,'Intenso']].map(([v,l])=>`<button class="${goal()===v?'p':''}" data-goal="${v}">${l} · ${v} XP</button>`).join('');
+  const lb=P().lastBackup;$('#bkDot').classList.toggle('hide',!!lb&&diffDays(lb,today())<7);
+  const rs=Object.entries(S.recs).sort((a,b)=>a[0]<b[0]?1:-1).slice(0,15);
+  $('#recs').innerHTML=rs.length?rs.map(([k,r])=>`<div class="card" style="margin-bottom:8px"><b class="small">${esc(r.label)}</b><div class="mute small">${esc(new Date(r.at).toLocaleString('pt-BR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}))}</div>${localUrls[k]?`<audio controls src="${localUrls[k]}"></audio>`:''}</div>`).join(''):'<p class="mute small">Suas gravações aparecem aqui. Compare daqui a um mês!</p>';
+  $('#phases').innerHTML=PHASES.map(p=>`<div class="card" style="margin:8px 0;${p.n===P().phase?'border-color:var(--pk)':''}"><b>${p.n}. ${esc(p.name)}</b> <span class="mute small">${esc(p.m)}</span><p class="small" style="margin:6px 0">${esc(p.focus)}. ${esc(p.mat)}</p><ul class="small" style="margin:0;padding-left:18px">${p.goals.map(g=>`<li>${esc(g)}</li>`).join('')}</ul></div>`).join('');
+}
+function route(){const h=(location.hash||'#hoje').slice(1);const k=['hoje','musicas','eu'].includes(h)?h:'hoje';document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+k));document.querySelectorAll('#tabs a').forEach(a=>a.classList.toggle('on',a.dataset.k===k))}
+function render(){renderHome();renderSongs();renderMe()}
+
+/* ---------- cliques ---------- */
 document.addEventListener('click',e=>{
-  const b=e.target.closest('button,a');if(!b)return;const ds=b.dataset;
-  if(ds.abc){if(P().abc[ds.abc])delete P().abc[ds.abc];else P().abc[ds.abc]=today();save('prog');render();return}
-  if(ds.goal){P().goal=+ds.goal;save('prog');render();return}
-  if(ds.seg){const i=ds.seg.indexOf('|');playSeg(ds.seg.slice(0,i),ds.seg.slice(i+1));return}
-  if(ds.yplay){const [k,i]=ds.yplay.split(':');ytplay(k,i);return}
-  if(ds.setyt){setYt(ds.setyt,ds.q);return}
-  if(ds.task==='abc'){const nx=ABC.find(v=>!P().abc[v.id]);const dd0=dayDoc();if(nx&&!dd0.abc){P().abc[nx.id]=today();save('prog')}else if(dd0.abc){const last=Object.entries(P().abc).find(([k,v])=>v===today());if(last){delete P().abc[last[0]];save('prog')}}}
-  if(ds.task){const dd=dayDoc();mark(ds.task,!dd[ds.task]);return}
-  if(ds.go){if(ds.lesson)openLesson=ds.lesson;if(ds.prompt)setPrompt(ds.prompt);location.hash=ds.go;render();window.scrollTo(0,0);return}
-  if(ds.lesson&&b.closest('#lessonList')){openLesson=openLesson===ds.lesson?null:ds.lesson;renderLessons();return}
-  if(ds.start){P().lessonStart[ds.start]=today();const L=LESSONS.find(x=>x.id===ds.start);P().songs[L.song]=Math.max(1,P().songs[L.song]||0);for(const s of SONGS)if(s.id!==L.song&&P().songs[s.id]===1)P().songs[s.id]=0;save('prog');render();return}
-  if(ds.step){P().steps[ds.step]=!P().steps[ds.step];const lid=ds.step.split(':')[0];P().lessonStart[lid]??=today();save('prog');render();return}
-  if(ds.say!==undefined){say(ds.say,1);return}
-  if(ds.train){location.hash='#gravar';$('#phraseFree').value='';renderPhraseOptions();$('#phrase').value=ds.train;window.scrollTo(0,0);return}
-  if(b.id==='flip'){flipped=true;renderFlash();return}
-  if(ds.grade){grade(ds.id,+ds.grade);flipped=false;render();return}
-  if(ds.song){const lv=+ds.lv;if(lv===1)for(const s of SONGS)if(P().songs[s.id]===1)P().songs[s.id]=0;P().songs[ds.song]=lv;save('prog');render();return}
-  if(ds.scene){P().scenes[ds.scene]=Object.assign({},P().scenes[ds.scene],{lv:+ds.lv});if(+ds.lv===1)for(const s of SCENES)if(s.id!==ds.scene&&P().scenes[s.id]?.lv===1)P().scenes[s.id].lv=0;save('prog');render();return}
-  if(ds.phase){P().phase=+ds.phase;save('prog');render();return}
-  if(ds.delnote){delete S.notes[ds.delnote];save('notes');render();return}
-  if(b.id==='segS'||b.id==='segC'){seg=b.id==='segS'?'s':'c';renderRepertoire();return}
+  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.node){if(d.node==='revisao')actCards();else if(d.node==='licao'){const Ld=LESSONS.find(x=>P().lessonDone[x.id]===today());actLesson(Ld||curLesson())}else if(d.node==='abc')actAbc();else if(d.lesson)actQuick(LESSONS.find(x=>x.id===d.lesson));return}
+  if(d.extra){d.extra==='abc'?actAbc():actLesson();return}
+  if(b.id==='showAns'){$('#ans').classList.remove('hide');$('#gbtn').classList.remove('hide');$('#hint').classList.add('hide');b.classList.add('hide');say(b.closest('#actBody').querySelector('#ans .big').textContent);return}
+  if(d.grade){grade(d.id,+d.grade);nextStep();return}
+  if(d.opt!==undefined&&!b.disabled){document.querySelectorAll('.opt').forEach(x=>x.classList.toggle('sel',x===b));return}
+  if(d.say!==undefined){say(d.say,1);return}
+  if(d.slow!==undefined){say(d.slow,0.7);return}
+  if(d.rec!==undefined){toggleRec(b,d.rec);return}
+  if(d.rate){try{ytP.setPlaybackRate(+d.rate)}catch(e){}document.querySelectorAll('[data-rate]').forEach(x=>x.classList.toggle('on',x===b));return}
+  if(d.mark){const t=cur();if(d.mark==='a'){loopA=t;loopB=null;$('#segMsg').textContent='Começo marcado em '+fmt(t)+'. Toque Acabou quando o trecho terminar.'}else if(loopA!=null&&t>loopA){loopB=t;if(segKey){P().seg[segKey]={a:loopA,b:loopB};save()}try{ytP.seekTo(loopA,true)}catch(e){}$('#segMsg').textContent='Guardado! Repetindo '+fmt(loopA)+' a '+fmt(loopB)+'.'}return}
+  if(d.choose){const s=SONGS.find(x=>x.id===d.choose);chooseVideo(s,()=>showStep());return}
+  if(d.song){actSong(SONGS.find(x=>x.id===d.song));return}
+  if(d.heart){P().songs[d.heart]=P().songs[d.heart]===3?1:3;save();renderSongs();return}
+  if(d.goal){P().goal=+d.goal;save();render();return}
 });
-document.addEventListener('change',e=>{
-  const id=e.target.dataset?.pct;if(!id)return;
-  P().scenes[id]=Object.assign({},P().scenes[id],{pct:Math.max(0,Math.min(100,+e.target.value||0))});save('prog');renderPlan();
-});
-$('#ncAdd').addEventListener('click',()=>{const en=$('#ncEn').value.trim(),pt=$('#ncPt').value.trim();if(!en||!pt)return;const id='m'+Date.now();S.mycards[id]={id,en,pt,src:$('#ncSrc').value.trim()||'Meu cartão'};['#ncEn','#ncPt','#ncSrc'].forEach(s=>$(s).value='');save('mycards');render()});
-$('#tSave').addEventListener('click',()=>{const learned=Object.values(S.cards).filter(s=>s.b>=4).length;S.tests[today()]={listen:+$('#tListen').value||0,stuck:+$('#tStuck').value||0,read:+$('#tRead').value||0,cards:learned};mark('teste',true,true);save('tests');render()});
-$('#pAdd').addEventListener('click',()=>{const p=$('#pPat').value.trim();if(!p)return;S.notes['n'+Date.now()]={p,e:$('#pEx').value.trim()};addXp(3);$('#pPat').value='';$('#pEx').value='';save('notes');render()});
-let ytP=null,ytReady=false,pending=null,loopA=null,loopB=null,segPending=null;
-const fmt=x=>Math.floor(x/60)+':'+pad(Math.floor(x%60));
-window.onYouTubeIframeAPIReady=()=>{ytReady=true;if(pending)ytplay(...pending)};
-(()=>{const t=document.createElement('script');t.src='https://www.youtube.com/iframe_api';document.head.appendChild(t)})();
-function titleOf(kind,id){if(kind==='s'){const x=SONGS.find(q=>q.id===id);return x.t+' · '+x.a}if(kind==='c'){const x=SCENES.find(q=>q.id===id);return x.sr+': '+x.t}const x=ABC.find(q=>q.id===id);return 'ABC Fluent · '+(x?x.t:'')}
-function ytplay(kind,id,sg){
-  const vid=kind==='v'?id:VID(kind,id);if(!vid)return;if(!sg)segPending=null;$('#plSave').classList.add('hide');
-  $('#player').classList.remove('hide');document.body.classList.add('pl');$('#plT').textContent=titleOf(kind,id);
-  loopA=loopB=null;$('#plLoop').textContent='Para repetir um trecho: toque "Início" e depois "Fim".';
-  if(sg&&sg.a!=null){loopA=sg.a;loopB=sg.b;$('#plLoop').textContent='Tocando só: '+sg.label+' ('+fmt(sg.a)+' a '+fmt(sg.b)+'). Ele repete sozinho. Para ajustar, marque Início e Fim de novo e salve.'}
-  else if(sg){$('#plLoop').textContent='Primeira vez com "'+sg.label+'": quando essa parte começar, toque Início do trecho; quando acabar, toque Fim do trecho. Depois toque em Salvar.'}
-  if(!ytReady){pending=[kind,id,sg];$('#plLoop').textContent='Carregando o YouTube…';return}
-  const st=sg&&sg.a!=null?Math.floor(sg.a):0;
-  if(!ytP)ytP=new YT.Player('ytp',{videoId:vid,playerVars:{playsinline:1,rel:0,cc_load_policy:1,start:st},events:{onReady:e=>{if(st)e.target.seekTo(sg.a,true);e.target.playVideo()}}});
-  else ytP.loadVideoById({videoId:vid,startSeconds:sg&&sg.a!=null?sg.a:0});
-}
-setInterval(()=>{if(ytP&&ytP.getCurrentTime&&loopA!=null&&loopB!=null&&ytP.getCurrentTime()>=loopB)ytP.seekTo(loopA,true)},250);
-const cur=()=>ytP&&ytP.getCurrentTime?ytP.getCurrentTime():0;
-$('#plA').addEventListener('click',()=>{loopA=cur();loopB=null;$('#plLoop').textContent='Início em '+fmt(loopA)+'. Agora toque "Fim do trecho".'});
-$('#plB').addEventListener('click',()=>{if(loopA==null||cur()<=loopA)return;loopB=cur();ytP.seekTo(loopA,true);$('#plLoop').textContent='Repetindo '+fmt(loopA)+' a '+fmt(loopB)+(segPending?'. Ficou certo? Toque em Salvar.':'');if(segPending){$('#plSaveBtn').textContent='Salvar como "'+segPending.label+'"';$('#plSave').classList.remove('hide')}});
-$('#plSaveBtn').addEventListener('click',()=>{if(!segPending||loopA==null||loopB==null)return;P().seg[segPending.song+'|'+segPending.label]={a:loopA,b:loopB};save('prog');addXp(5);$('#plSave').classList.add('hide');$('#plLoop').textContent='Salvo! Agora o botão de "'+segPending.label+'" toca só essa parte.';render()});
-function playSeg(song,label){const s=SONGS.find(x=>x.id===song);segPending={song,label};const key='s:'+song;if(!VID('s',song)){setYt(key,s.t+' '+s.a+' lyrics');return}const g=P().seg[song+'|'+label];ytplay('s',song,Object.assign({label},g||{}));segPending={song,label}}
-$('#plX').addEventListener('click',()=>{loopA=loopB=null;$('#plLoop').textContent='Tocando inteiro'});
-$('#plClose').addEventListener('click',()=>{ytP?.pauseVideo?.();$('#player').classList.add('hide');document.body.classList.remove('pl')});
-document.querySelectorAll('[data-rate]').forEach(b=>b.addEventListener('click',()=>{ytP?.setPlaybackRate?.(+b.dataset.rate);document.querySelectorAll('[data-rate]').forEach(x=>x.classList.toggle('on',x===b))}));
-function ytId(u){u=u.trim();const m=u.match(/(?:v=|youtu\.be\/|shorts\/|embed\/|live\/)([\w-]{11})/);return m?m[1]:(/^[\w-]{11}$/.test(u)?u:'')}
-function setYt(key,q){
-  if(q)window.open(yt(q),'_blank');
-  setTimeout(()=>{const u=prompt('Cole aqui o link do vídeo do YouTube:');if(!u)return;const id=ytId(u);if(!id){alert('Não reconheci esse link. Copie pelo botão Compartilhar do YouTube.');return}P().yt[key]=id;save('prog');render();const [k,i]=key.split(':');ytplay(k,i)},q?400:0);
-}
-$('#bkCopy').addEventListener('click',async()=>{const txt='MEUINGLES:'+btoa(unescape(encodeURIComponent(JSON.stringify({...S,recs:{}}))));P().lastBackup=today();save('prog');try{await navigator.clipboard.writeText(txt);$('#bkMsg').textContent='Copiado! Cole no WhatsApp e abra no outro aparelho.'}catch(e){prompt('Copie este texto:',txt)}});
-$('#bkPaste').addEventListener('click',()=>{const t=prompt('Cole o texto do progresso:');if(!t||!t.startsWith('MEUINGLES:'))return;try{const x=JSON.parse(decodeURIComponent(escape(atob(t.slice(10)))));const recs=S.recs;S=Object.assign(S,x,{recs});saveLocal();render();$('#bkMsg').textContent='Progresso carregado.'}catch(e){$('#bkMsg').textContent='Não consegui ler esse texto.'}});
-$('#howHide').addEventListener('click',()=>{P().howHidden=true;save('prog');render()});
-addEventListener('hashchange',()=>{route();window.scrollTo(0,0)});
-route();render();
+$('#bkCopy').addEventListener('click',async()=>{const txt='MEUINGLES:'+btoa(unescape(encodeURIComponent(JSON.stringify({...S,recs:{}}))));P().lastBackup=today();save();renderMe();try{await navigator.clipboard.writeText(txt);$('#bkMsg').textContent='Copiado! Cole numa conversa sua no WhatsApp.'}catch(e){prompt('Copie este texto:',txt)}});
+$('#bkPaste').addEventListener('click',()=>{const t=prompt('Cole o texto do progresso:');if(!t||!t.startsWith('MEUINGLES:'))return;try{const x=JSON.parse(decodeURIComponent(escape(atob(t.slice(10)))));const recs=S.recs;S=Object.assign(S,x,{recs});P();save();render();$('#bkMsg').textContent='Progresso carregado.'}catch(e){$('#bkMsg').textContent='Não consegui ler esse texto.'}});
+addEventListener('hashchange',()=>{route();scrollTo(0,0)});
 
 /* ---------- voz do navegador ---------- */
 {
   const ss=window.speechSynthesis;
   const score=v=>{const n=v.name;let x=0;if(/premium/i.test(n))x+=50;if(/enhanced|natural|neural|online/i.test(n))x+=40;if(/siri/i.test(n))x+=35;if(/\b(ava|zoe|samantha|evan|nathan|aria|jenny|google us english)\b/i.test(n))x+=20;if(/en[-_]US/i.test(v.lang))x+=10;if(/compact|eloquence|albert|bad news|bells|boing|bubbles|cellos|jester|organ|superstar|trinoids|whisper|wobble|zarvox|fred|junior|ralph|kathy|grandma|grandpa|rocko|shelley|reed|sandy|flo/i.test(n))x-=60;return x};
-  const enVoices=()=>ss.getVoices().filter(v=>/^en(-|_)(US|GB|AU|CA|IE)/i.test(v.lang)).sort((a,b)=>score(b)-score(a));
-  const pickVoice=()=>{const list=enVoices();const want=P().voice;return list.find(v=>v.name===want)||list[0]};
-  const fillVoices=()=>{const sel=$('#voiceSel');if(!sel)return;const list=enVoices();if(!list.length)return;const cur=pickVoice();sel.innerHTML=list.map(v=>`<option value="${esc(v.name)}">${esc(v.name.replace(/\s*\(.*?\)\s*/g,' ').trim())} · ${esc(v.lang)}</option>`).join('');if(cur)sel.value=cur.name};
-  if(ss){ss.onvoiceschanged=fillVoices;setTimeout(fillVoices,300);
-    $('#voiceSel').addEventListener('change',e=>{P().voice=e.target.value;save('prog');say('Hi Rayssa! You can count on me.',1)});
-    tts={speak:(text,o)=>new Promise((res,rej)=>{ss.cancel();const u=new SpeechSynthesisUtterance(text);const v=pickVoice();if(v){u.voice=v;u.lang=v.lang}else u.lang='en-US';u.rate=(o?.rate||1)*0.95;u.onend=res;u.onerror=rej;ss.speak(u)})}}
-  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-  if(SR){const r=new SR();r.lang='en-US';r.interimResults=false;r.continuous=true;
-    r.onresult=e=>{for(let i=e.resultIndex;i<e.results.length;i++)if(e.results[i].isFinal)heard+=(heard?' ':'')+e.results[i][0].transcript};
-    r.onstart=()=>{listening=true;$('#btnMic').textContent='Parar e conferir'};
-    r.onend=()=>{listening=false;$('#btnMic').textContent='Falar e conferir';if(heard)compare($('#btnMic').dataset.target||phrase(),heard)};
-    dict={start:()=>{try{r.start();return Promise.resolve()}catch(e){return Promise.reject(e)}},stop:()=>{r.stop();return Promise.resolve()}};
-  }
+  const enV=()=>ss.getVoices().filter(v=>/^en(-|_)(US|GB|AU|CA|IE)/i.test(v.lang)).sort((a,b)=>score(b)-score(a));
+  const pick=()=>{const l=enV();return l.find(v=>v.name===P().voice)||l[0]};
+  const fill=()=>{const sel=$('#voiceSel'),l=enV();if(!l.length)return;const c=pick();sel.innerHTML=l.map(v=>`<option value="${esc(v.name)}">${esc(v.name.replace(/\s*\(.*?\)\s*/g,' ').trim())} · ${esc(v.lang)}</option>`).join('');if(c)sel.value=c.name};
+  if(ss){ss.onvoiceschanged=fill;setTimeout(fill,300);
+    $('#voiceSel').addEventListener('change',e=>{P().voice=e.target.value;save();say('Hi Rayssa! You can count on me.')});
+    tts={speak:(text,o)=>new Promise((res,rej)=>{ss.cancel();const u=new SpeechSynthesisUtterance(text);const v=pick();if(v){u.voice=v;u.lang=v.lang}else u.lang='en-US';u.rate=(o?.rate||1)*0.95;u.onend=res;u.onerror=rej;ss.speak(u)})}}
 }
-
+route();render();
 }
 </script>
 </body>
