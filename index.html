@@ -163,6 +163,8 @@ body.pl{padding-bottom:min(70vh,520px)}
       <label class="row" style="gap:6px"><button class="p" id="btnRec" type="button">Gravar áudio</button></label>
       <input type="file" id="recFile" accept="audio/*" capture class="hide">
     </div>
+    <label class="small mute" style="display:block;margin-top:12px">Voz modelo<select id="voiceSel"><option>Carregando vozes…</option></select></label>
+    <p class="mute small">Ficou robótica? No iPhone: Ajustes › Acessibilidade › Conteúdo Falado › Vozes › Inglês › baixe a <b>Ava (Premium)</b> ou a <b>Zoe (Premium)</b>. Depois escolha aqui. Para o som de verdade, use "Na música" nas lições.</p>
     <p class="mute small" id="ttsNote">A voz modelo lê a frase. Para ouvir o trecho cantado ou a fala do ator, abra a música ou a cena pelos links.</p>
     <div id="dictOut" style="margin-top:10px"></div>
   </div>
@@ -659,7 +661,13 @@ route();render();
 /* ---------- voz do navegador ---------- */
 {
   const ss=window.speechSynthesis;
-  if(ss)tts={speak:(text,o)=>new Promise((res,rej)=>{ss.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=o?.rate||1;const v=ss.getVoices().find(v=>/^en(-|_)US/i.test(v.lang));if(v)u.voice=v;u.onend=res;u.onerror=rej;ss.speak(u)})};
+  const score=v=>{const n=v.name;let x=0;if(/premium/i.test(n))x+=50;if(/enhanced|natural|neural|online/i.test(n))x+=40;if(/siri/i.test(n))x+=35;if(/\b(ava|zoe|samantha|evan|nathan|aria|jenny|google us english)\b/i.test(n))x+=20;if(/en[-_]US/i.test(v.lang))x+=10;if(/compact|eloquence|albert|bad news|bells|boing|bubbles|cellos|jester|organ|superstar|trinoids|whisper|wobble|zarvox|fred|junior|ralph|kathy|grandma|grandpa|rocko|shelley|reed|sandy|flo/i.test(n))x-=60;return x};
+  const enVoices=()=>ss.getVoices().filter(v=>/^en(-|_)(US|GB|AU|CA|IE)/i.test(v.lang)).sort((a,b)=>score(b)-score(a));
+  const pickVoice=()=>{const list=enVoices();const want=P().voice;return list.find(v=>v.name===want)||list[0]};
+  const fillVoices=()=>{const sel=$('#voiceSel');if(!sel)return;const list=enVoices();if(!list.length)return;const cur=pickVoice();sel.innerHTML=list.map(v=>`<option value="${esc(v.name)}">${esc(v.name.replace(/\s*\(.*?\)\s*/g,' ').trim())} · ${esc(v.lang)}</option>`).join('');if(cur)sel.value=cur.name};
+  if(ss){ss.onvoiceschanged=fillVoices;setTimeout(fillVoices,300);
+    $('#voiceSel').addEventListener('change',e=>{P().voice=e.target.value;save('prog');say('Hi Rayssa! You can count on me.',1)});
+    tts={speak:(text,o)=>new Promise((res,rej)=>{ss.cancel();const u=new SpeechSynthesisUtterance(text);const v=pickVoice();if(v){u.voice=v;u.lang=v.lang}else u.lang='en-US';u.rate=(o?.rate||1)*0.95;u.onend=res;u.onerror=rej;ss.speak(u)})}}
   const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
   if(SR){const r=new SR();r.lang='en-US';r.interimResults=false;r.continuous=true;
     r.onresult=e=>{for(let i=e.resultIndex;i<e.results.length;i++)if(e.results[i].isFinal)heard+=(heard?' ':'')+e.results[i][0].transcript};
