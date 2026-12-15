@@ -96,6 +96,13 @@ details summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;alig
 .toast small{display:block;font-weight:700;color:var(--mute)}
 .end{text-align:center;padding:40px 10px}
 .end .xp{display:inline-block;background:var(--sun);color:#3a2a00;border-radius:16px;padding:10px 18px;font-weight:900;font-size:22px;margin:14px 0}
+
+.stage{text-align:center;padding:8px 0}
+.stage h3{font-size:22px;margin:4px 0}
+.bigplay{width:96px;height:96px;border-radius:50%;font-size:36px;padding:0;margin:14px auto;display:grid;place-items:center;background:var(--pk);border-color:#e893b5;color:var(--on)}
+.dots{display:flex;gap:8px;justify-content:center;margin:6px 0}.dots i{width:14px;height:14px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--ok)}
+.steps4{display:flex;gap:6px;justify-content:center;margin:14px 0 2px}.steps4 span{font-size:12px;font-weight:900;padding:4px 10px;border-radius:99px;background:var(--line);color:var(--mute)}.steps4 span.on{background:var(--pk);color:var(--on)}.steps4 span.ok{background:var(--ok);color:#fff}
+.w-ok{color:var(--okd);font-weight:900}.w-no{color:var(--bad);font-weight:900;text-decoration:underline}
 audio{width:100%;height:40px;margin-top:6px}
 @media(prefers-reduced-motion:no-preference){.toast{animation:pop .35s ease}@keyframes pop{from{transform:translate(-50%,-20px);opacity:0}}}
 </style>
@@ -411,14 +418,16 @@ function endScreen(title,xp,sub){A.steps=[{html:()=>`<div class="end"><h1>${esc(
 let ytReady=false,ytP=null,loopA=null,loopB=null,ytQ=null,segKey=null;
 window.onYouTubeIframeAPIReady=()=>{ytReady=true;if(ytQ){const q=ytQ;ytQ=null;mountYt(...q)}};
 (()=>{const t=document.createElement('script');t.src='https://www.youtube.com/iframe_api';document.head.appendChild(t)})();
-function killYt(){try{ytP&&ytP.destroy()}catch(e){}ytP=null;loopA=loopB=null;segKey=null}
+function killYt(){try{ytP&&ytP.destroy()}catch(e){}ytP=null;loopA=loopB=null;segKey=null;stopAt=null}
 function mountYt(vid,seg,key){
   if(!$('#ytbox'))return;
   if(!ytReady){ytQ=[vid,seg,key];return}
   segKey=key||null;loopA=seg?seg.a:null;loopB=seg?seg.b:null;
   ytP=new YT.Player('ytbox',{videoId:vid,playerVars:{playsinline:1,rel:0,start:seg?Math.floor(seg.a):0},events:{onReady:e=>{if(seg){e.target.seekTo(seg.a,true);e.target.playVideo()}}}});
 }
-setInterval(()=>{try{if(ytP&&loopA!=null&&loopB!=null&&ytP.getCurrentTime()>=loopB)ytP.seekTo(loopA,true)}catch(e){}},250);
+let stopAt=null;
+setInterval(()=>{try{if(!ytP)return;const t=ytP.getCurrentTime();if(stopAt!=null){if(t>=stopAt){ytP.pauseVideo();stopAt=null}return}if(loopA!=null&&loopB!=null&&t>=loopB)ytP.seekTo(loopA,true)}catch(e){}},250);
+function playSegOnce(seg,rate){try{ytP.setPlaybackRate(rate||1);ytP.seekTo(seg.a,true);ytP.playVideo();stopAt=seg.b}catch(e){}}
 const fmt=x=>Math.floor(x/60)+':'+pad(Math.floor(x%60));
 const cur=()=>{try{return ytP.getCurrentTime()}catch(e){return 0}};
 function ctlHtml(withSeg){return `<div class="ctl"><button data-rate="0.75">Devagar</button><button data-rate="1" class="on">Normal</button>${withSeg?'<button data-mark="a">Começou</button><button data-mark="b">Acabou</button>':''}</div><p class="small mute" id="segMsg"></p>`}
@@ -442,6 +451,7 @@ async function idbLoad(){const d=await idb;if(!d)return;const keys=await new Pro
 idbLoad();
 let recLabel='',recBtn=null;
 async function saveRec(blob){const k='r_'+Date.now();localUrls[k]=URL.createObjectURL(blob);S.recs[k]={label:recLabel,at:new Date().toISOString()};await idbPut(k,blob);addXp(5);save();
+  if(A&&A.sh&&A.sh.st===3){A.sh.recording=false;A.sh.rec=localUrls[k];drawSh();return}
   const box=recBtn&&recBtn.parentElement&&recBtn.parentElement.querySelector('.recout');if(box)box.innerHTML=`<audio controls src="${localUrls[k]}"></audio>`;renderMe()}
 async function toggleRec(btn,label){
   if(mr&&mr.state==='recording'){mr.stop();return}
@@ -452,6 +462,46 @@ async function toggleRec(btn,label){
 $('#recFile').addEventListener('change',e=>{const f=e.target.files[0];if(f)saveRec(f);e.target.value=''});
 const sayBtns=t=>`<button class="sm p" data-say="${esc(t)}">▶ Ouvir</button><button class="sm" data-slow="${esc(t)}">Devagar</button>`;
 const recBlock=label=>`<div><button class="sm" data-rec="${esc(label)}">● Gravar</button><div class="recout"></div></div>`;
+
+/* ---------- shadowing ---------- */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+const SH_ST=[['Ouça','Só escute. Repare no ritmo e onde as palavras se juntam.',2],['Junto, devagar','Fale AO MESMO TEMPO que a voz, como uma sombra. Não espere ela terminar.',3],['Junto, normal','Agora na velocidade real. Copie o ritmo e a melodia, não só as palavras.',3],['Grave e compare','Grave você falando sozinha e compare com o original.',0]];
+function shSeg(o){return o.song&&o.label&&VIDK('s',o.song.id)?P().seg[o.song.id+'|'+o.label]:null}
+function shadowStep(o){return {html:()=>`<div class="kicker">${esc(o.kicker||'SHADOWING')}</div><p class="big">${esc(o.en)}</p>${o.sound?`<p class="sound">"${esc(o.sound)}"</p>`:''}<p class="mute" style="margin:0">${esc(o.pt||'')}</p>${o.song&&o.label?`<details ${shSeg(o)?'':'open'} style="margin-top:6px"><summary class="small">${shSeg(o)?'Trecho da música marcado ✓ (ajustar)':'Usar a voz da cantora (marcar o trecho)'}</summary>${videoBlock(o.song,o.label)}</details>`:''}<div id="shBox"></div>`,
+  after:()=>{A.sh={st:0,n:0,rec:null,o};if(o.song&&o.label)mountFor(o.song,o.label);drawSh()},
+  onNext:()=>{if(A.sh.st<3){A.sh.st++;A.sh.n=0;drawSh();return false}if(A.sh.rec)addXp(2);return true}}}
+function drawSh(){
+  const sh=A&&A.sh;if(!sh||!$('#shBox'))return;const [t,tip,need]=SH_ST[sh.st];const seg=shSeg(sh.o);
+  const src=seg&&sh.st!==1?'a cantora':seg?'a cantora, mais devagar':'a voz';
+  let h=`<div class="steps4">${SH_ST.map((x,i)=>`<span class="${i<sh.st?'ok':i===sh.st?'on':''}">${i+1}</span>`).join('')}</div><div class="stage"><h3>${sh.st+1}. ${t}</h3><p class="mute small">${tip}</p>`;
+  if(sh.st<3){h+=`<button class="bigplay" data-shplay aria-label="Tocar">▶</button><div class="dots">${Array.from({length:need},(_,i)=>`<i class="${i<sh.n?'on':''}"></i>`).join('')}</div><p class="small mute">Tocando: ${src}${seg?` · <a href="#" data-shtts>ouvir a voz do app</a>`:''}</p>`}
+  else{h+=`<button class="bigplay" data-shrec aria-label="Gravar" style="${sh.recording?'background:var(--bad);color:#fff':''}">${sh.recording?'■':'●'}</button><p class="small mute">${sh.recording?'Gravando… toque para parar.':sh.rec?'Gravado! Compare:':'Toque para gravar.'}</p>`;
+    if(sh.rec)h+=`<div class="row" style="justify-content:center"><button class="sm" data-shorig>▶ Original</button><button class="sm" data-shme>▶ Você</button><button class="sm p" data-shboth>▶ Os dois</button></div>`;
+    if(SR)h+=`<div style="margin-top:14px"><button class="sm" data-shcheck>🎙 Conferir minha pronúncia</button><div id="shRes" class="small" style="margin-top:8px"></div></div>`;}
+  h+='</div>';$('#shBox').innerHTML=h;
+  $('#actNext').textContent=sh.st<3?'Próximo':'Continuar';
+}
+function shPlay(slowOverride){const sh=A.sh,seg=shSeg(sh.o),slow=sh.st===1;
+  if(seg&&!slowOverride){playSegOnce(seg,slow?0.75:1);return Promise.resolve()}
+  return say(sh.o.en,slow?0.7:1)}
+function shMe(){return new Promise(r=>{const a=new Audio(A.sh.rec);a.onended=r;a.onerror=r;a.play().catch(r)})}
+const norm=t=>t.toLowerCase().replace(/[’']/g,"'").replace(/[^a-z' ]/g,' ').split(/\s+/).filter(Boolean);
+function shCheck(){const o=A.sh.o,r=new SR();r.lang='en-US';r.interimResults=false;r.maxAlternatives=3;$('#shRes').textContent='Pode falar…';
+  r.onresult=e=>{const alts=[...e.results[0]].map(x=>x.transcript);const said=new Set(alts.flatMap(norm));const tw=o.en.split(/\s+/);let ok=0;
+    const html=tw.map(w=>{const n=norm(w)[0];const hit=!n||said.has(n)||said.has(n.replace(/'.*/,''));if(hit)ok++;return `<span class="${hit?'w-ok':'w-no'}">${esc(w)}</span>`}).join(' ');
+    const pc=Math.round(ok/tw.length*100);if(pc>=70)addXp(2);
+    $('#shRes').innerHTML=`<p style="font-size:18px">${html}</p><p><b>${pc}%</b> ${pc>=90?'Perfeito!':pc>=70?'Muito bom!':'Treine as palavras sublinhadas e tente de novo.'}</p><p class="mute">Entendi: "${esc(alts[0])}"</p>`};
+  r.onerror=e=>{$('#shRes').textContent=e.error==='not-allowed'?'Libere o microfone para conferir.':'Não ouvi direito. Tente de novo.'};
+  try{r.start()}catch(e){}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-shplay],[data-shtts],[data-shrec],[data-shorig],[data-shme],[data-shboth],[data-shcheck]');if(!b||!A||!A.sh)return;e.preventDefault();e.stopPropagation();const d=b.dataset,sh=A.sh;
+  if('shplay' in d){shPlay();sh.n++;const need=SH_ST[sh.st][2];if(sh.n===need)addXp(1);drawSh()}
+  else if('shtts' in d)say(sh.o.en,sh.st===1?0.7:1);
+  else if('shrec' in d){toggleRec(b,sh.o.en).then(()=>{if(mr&&mr.state==='recording'&&!sh.recording){sh.recording=true;drawSh()}})}
+  else if('shorig' in d)shPlay(true);
+  else if('shme' in d)shMe();
+  else if('shboth' in d)Promise.resolve(say(sh.o.en,1)).then(()=>new Promise(r=>setTimeout(r,400))).then(shMe);
+  else if('shcheck' in d)shCheck();
+},true);
 
 /* ---------- atividades ---------- */
 function actCards(){
@@ -471,18 +521,19 @@ function lessonSteps(L,quick){
   const song=SONGS.find(s=>s.id===L.song),X=EXTRA[L.id]||{},cards=L.cards.map(id=>CARDS.find(c=>c.id===id)).slice(0,4);
   const steps=[];
   if(!quick){
-    steps.push({html:()=>`<div class="kicker">${esc(L.title.toUpperCase())}</div><h1>${esc(song.t)}</h1><p class="mute">${esc(song.a)}</p><p>${esc(L.intro)}</p><div class="tip">Hoje: ouvir a música, aprender ${L.links.length} trechos, repetir frases, um quiz rápido e falar 1 minuto.</div>`});
+    steps.push({html:()=>`<div class="kicker">${esc(L.title.toUpperCase())}</div><h1>${esc(song.t)}</h1><p class="mute">${esc(song.a)}</p><p>${esc(L.intro)}</p><div class="tip">Hoje: ouvir a música e fazer shadowing frase por frase (ouvir, repetir junto, gravar e comparar). No fim, um quiz rápido e 1 minuto de fala livre.</div>`});
     steps.push({html:()=>`<div class="kicker">OUÇA</div><h2>Ouça a música inteira</h2><p class="mute">Sem ler a letra. Só repare nas palavras que você reconhece.</p>${videoBlock(song)}`,after:()=>mountFor(song)});
   }
-  L.links.forEach(r=>steps.push({html:()=>`<div class="kicker">TRECHO DA MÚSICA</div><p class="big">${esc(r[0])}</p><p class="sound">"${esc(r[1])}"</p><p class="mute">${esc(r[2])}</p><div class="row">${sayBtns(r[0])}</div>${videoBlock(song,r[0])}`,after:()=>mountFor(song,r[0])}));
+  L.links.forEach(r=>steps.push(shadowStep({kicker:'SHADOWING · MÚSICA',en:r[0],sound:r[1],pt:r[2],song,label:r[0]})));
   steps.push({html:()=>`<div class="kicker">REFRÃO</div><h2>Cante junto com o refrão</h2><p class="mute">Repita 5 vezes. Na última, tente sem olhar a letra.</p>${videoBlock(song,'Refrão')}`,after:()=>mountFor(song,'Refrão')});
-  steps.push({html:()=>`<div class="kicker">SHADOWING</div><h2>Repita junto com a voz</h2><p class="mute">Toque e fale ao mesmo tempo, copiando o ritmo. Primeiro devagar, depois normal.</p>${cards.map(c=>`<div class="phr"><b>${esc(c.en)}</b><span class="mute small">${esc(c.pt)}</span><div class="row" style="margin-top:8px">${sayBtns(c.en)}</div></div>`).join('')}`});
+  cards.slice(0,3).forEach(c=>steps.push(shadowStep({kicker:'SHADOWING · FRASE DO DIA A DIA',en:c.en,pt:c.pt})));
   if(!quick){
     (X.quiz||[]).forEach(q=>{const ord=q[1].map((t,i)=>({t,i})).sort((a,b)=>(a.t.length*7+a.i*3)%5-(b.t.length*7+b.i*3)%5);
       steps.push({noNext:false,next:'Verificar',html:()=>`<div class="kicker">QUIZ</div><h2>${esc(q[0])}</h2>${ord.map(o=>`<button class="opt" data-opt="${o.i}">${esc(o.t)}</button>`).join('')}`,
         onNext:()=>{const sel=document.querySelector('.opt.sel');if(!sel)return false;if(A.checked){A.checked=false;return true}A.checked=true;const ok=+sel.dataset.opt===q[2];document.querySelectorAll('.opt').forEach(b=>{b.disabled=true;if(+b.dataset.opt===q[2])b.classList.add('good')});if(!ok)sel.classList.add('badc');else addXp(1);$('#actFoot').className=ok?'right':'wrong';$('#actFb').textContent=ok?'Isso aí!':'Resposta certa: '+q[1][q[2]];$('#actFb').classList.remove('hide');$('#actNext').textContent='Continuar';return false}});
     });
     steps.push({html:()=>`<div class="kicker">FALA LIVRE</div><h2>Fale por 1 minuto</h2><p>${esc(L.speak)}</p><div class="chips">${(X.chips||[]).map(c=>`<span>${esc(c)}</span>`).join('')}</div>${X.ex?`<p class="mute small" style="font-weight:800">Exemplo (ouça e depois faça o seu):</p><p><i>${esc(X.ex)}</i></p><div class="row">${sayBtns(X.ex)}</div>`:''}<div style="margin-top:14px">${recBlock(L.title+': fala livre')}</div>`});
+    if(X.read)X.read.split(/(?<=[.!?])\s+/).slice(0,2).forEach(f=>steps.push(shadowStep({kicker:'SHADOWING · LEITURA',en:f})));
     if(X.read)steps.push({html:()=>`<div class="kicker">LEITURA</div><p style="font-size:20px;line-height:1.6">${esc(X.read)}</p><p class="mute small">${esc(X.gloss)}</p><div class="row">${sayBtns(X.read)}</div><div class="tip">Leia uma vez em silêncio e uma vez em voz alta, junto com a voz.</div>`});
   }
   return steps;
