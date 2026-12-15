@@ -592,7 +592,11 @@ addEventListener('hashchange',()=>{route();scrollTo(0,0)});
   const fill=()=>{const sel=$('#voiceSel'),l=enV();if(!l.length)return;const c=pick();sel.innerHTML=l.map(v=>`<option value="${esc(v.name)}">${esc(v.name.replace(/\s*\(.*?\)\s*/g,' ').trim())} · ${esc(v.lang)}</option>`).join('');if(c)sel.value=c.name};
   if(ss){ss.onvoiceschanged=fill;setTimeout(fill,300);
     $('#voiceSel').addEventListener('change',e=>{P().voice=e.target.value;save();say('Hi Rayssa! You can count on me.')});
-    tts={speak:(text,o)=>new Promise((res,rej)=>{ss.cancel();const u=new SpeechSynthesisUtterance(text);const v=pick();if(v){u.voice=v;u.lang=v.lang}else u.lang='en-US';u.rate=(o?.rate||1)*0.95;u.onend=res;u.onerror=rej;ss.speak(u)})}}
+    const keep=[];
+    const once=(text,rate,v)=>new Promise(res=>{const u=new SpeechSynthesisUtterance(text);if(v){u.voice=v;u.lang=v.lang}else u.lang='en-US';u.rate=rate;u.volume=1;let st=false;u.onstart=()=>{st=true};u.onend=()=>res(true);u.onerror=()=>res(st);keep.push(u);if(keep.length>6)keep.shift();ss.speak(u);setTimeout(()=>{if(!st&&!ss.speaking)res(false)},1800)});
+    tts={speak:async(text,o)=>{if(ss.speaking||ss.pending)ss.cancel();try{ss.resume()}catch(e){}const r=(o?.rate||1)*0.95,v=pick();let ok=await once(text,r,v);if(!ok&&v){ss.cancel();ok=await once(text,r,null)}if(!ok)toast('A voz não tocou','Confira a chave de silencioso e o volume do iPhone')}};
+    document.addEventListener('touchend',()=>{try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;ss.speak(u)}catch(e){}},{once:true});
+  }
 }
 route();render();
 }
