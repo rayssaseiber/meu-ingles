@@ -82,6 +82,7 @@ button.big3{font-size:20px;min-height:58px}
 @media(prefers-reduced-motion:no-preference){.confetti i{animation:fall 2.4s ease-in forwards}@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}}
 @media(max-width:420px){.mbox{width:120px}.mbox .masc{width:52px;height:52px}.bub{font-size:12px}}
 
+.pairs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.pairs>div{display:flex;flex-direction:column;gap:10px}.pchip{min-height:56px;font-weight:700;font-size:16px;line-height:1.2}.pchip.sel{border-color:var(--pkd);background:var(--pk2)}.pchip.good{border-color:var(--ok);background:light-dark(#d9f5e2,#1f3a2a);opacity:.6}.pchip.badc{border-color:var(--bad);background:light-dark(#ffe1e6,#3d1f25)}
 .donebox{text-align:center;padding:10px 0 20px}
 /* abas */
 nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:2px solid var(--line);display:grid;grid-template-columns:repeat(3,1fr);padding-bottom:env(safe-area-inset-bottom);z-index:5}
@@ -503,9 +504,10 @@ const words=t=>t.replace(/[.,!?;:"“”]/g,'').split(/\s+/).filter(Boolean);
 const normW=t=>words(t).map(w=>w.toLowerCase().replace(/’/g,"'"));
 function wpool(L){const out=[];L.links.forEach(r=>{if(LINEPT[r[0]])out.push({en:r[0],pt:LINEPT[r[0]]})});L.cards.forEach(id=>{const c=CARDS.find(x=>x.id===id);if(c)out.push({en:c.en,pt:c.pt})});(PLUS[L.id]||[]).forEach(x=>out.push({en:x[0],pt:x[1]}));const seen=new Set();return out.filter(x=>words(x.en).length<=10&&!seen.has(x.en)&&seen.add(x.en))}
 function buildSession(L,d,extra){const r=rng(d*131+L.id.charCodeAt(0)*7+diffDays('2026-01-01',today())*3+(extra||0)*17);const P0=shuffle(wpool(L),r),M=MUSE[L.id]||{links:[]},X=EXTRA[L.id]||{};
-  const types=d<=2?['listen','pick','listen','sound','pick','trans','listen','quiz']:['listen','trans','pick','sound','trans','listen','quiz','trans'];
+  const types=d<=2?['listen','pick','pairs','listen','sound','pick','trans','listen','quiz']:['listen','trans','pairs','pick','sound','trans','listen','quiz','trans'];
   let pi=0,qi=0;const ex=[];
   types.forEach(t=>{
+    if(t==='pairs'){const src=shuffle([...(M.chunks||[]).map(c=>[c[0],c[1]]),...L.links.filter(r=>LINEPT[r[0]]).map(r=>[r[0],LINEPT[r[0]]])],r).slice(0,5);if(src.length>=3)ex.push({t,pairs:src,L:shuffle(src.map((p,i)=>i),r),R:shuffle(src.map((p,i)=>i),r)});return}
     if(t==='sound'){if(M.links.length>=3){const l=M.links[(d+qi)%M.links.length];ex.push({t,en:l[0],c:l[1],opts:shuffle(M.links.map(x=>x[1]),r),exp:l[2]})}return}
     if(t==='quiz'){const qs=X.quiz||[];if(qs.length){const n=(d+qi++)%qs.length,q=qs[n];ex.push({t,q:q[0],opts:shuffle(q[1],r),c:q[1][q[2]],exp:(EXPL[L.id]||[])[n]||''})}return}
     const p=P0[pi++%P0.length];
@@ -513,7 +515,14 @@ function buildSession(L,d,extra){const r=rng(d*131+L.id.charCodeAt(0)*7+diffDays
     else{const mine=normW(p.en);const dist=shuffle([...new Set(P0.flatMap(x=>words(x.en)).filter(w=>!mine.includes(w.toLowerCase())))],r).slice(0,3);ex.push({t,en:p.en,pt:p.pt,bank:shuffle([...words(p.en),...dist],r)})}
   });return ex}
 const EXH={listen:'O que você escuta?',trans:'Traduza esta frase',pick:'O que significa?',sound:'Como isso soa na fala rápida?'};
-function exStep(e,fromErr){
+function pairsStep(e){return {noNext:true,html:()=>`<div class="kicker">EXERCÍCIO</div><h2>Toque nos pares</h2><div class="pairs"><div>${e.L.map(i=>`<button class="pchip" data-pl="${i}">${esc(e.pairs[i][0])}</button>`).join('')}</div><div>${e.R.map(i=>`<button class="pchip" data-pr="${i}">${esc(e.pairs[i][1])}</button>`).join('')}</div></div>`,after:()=>{A.pr={sel:null,miss:0,done:0,e}}}}
+function pairTap(b){const p=A.pr;if(!p||b.disabled)return;const side=b.dataset.pl!==undefined?'l':'r',i=+(b.dataset.pl??b.dataset.pr);if(side==='l')say(p.e.pairs[i][0]);
+  if(!p.sel||p.sel.side===side){document.querySelectorAll('.pchip.sel').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');p.sel={side,i,b};return}
+  const o=p.sel;p.sel=null;o.b.classList.remove('sel');
+  if(o.i===i){[o.b,b].forEach(x=>{x.classList.add('good');x.disabled=true});p.done++;if(p.done===p.e.pairs.length){const st=A.stat??={ok:0,n:0,combo:0,max:0};st.n++;if(!p.miss){st.ok++;st.combo++;st.max=Math.max(st.max,st.combo)}else st.combo=0;addXp(p.miss?1:2);
+    $('#actFoot').className='right';$('#actFb').innerHTML=`<span style="font-size:22px">${p.miss?'Pronto!':'Perfeito!'}</span>${!p.miss&&st.combo>=2?` <span class="combo">COMBO x${st.combo}</span>`:''}`;$('#actFb').classList.remove('hide');$('#actNext').classList.remove('hide');$('#actNext').textContent='Continuar'}}
+  else{p.miss++;[o.b,b].forEach(x=>{x.classList.add('badc');setTimeout(()=>x.classList.remove('badc'),600)})}}
+function exStep(e,fromErr){if(e.t==='pairs')return pairsStep(e);
   return {next:'Verificar',
   html:()=>{let h=`<div class="kicker">${fromErr?'REVENDO UM ERRO':e.retry?'VAMOS TENTAR DE NOVO':'EXERCÍCIO'}</div><h2>${esc(e.t==='quiz'?e.q:EXH[e.t])}</h2>`;
     if(e.t==='listen')h+=`<div class="spkrow"><button class="spk" data-say="${esc(e.en)}" aria-label="Ouvir">🔊</button><button class="spk small2" data-slow="${esc(e.en)}" aria-label="Ouvir devagar">Devagar</button></div>`;
@@ -765,6 +774,7 @@ document.addEventListener('click',e=>{
   if(d.more){const wi=weekInfo();actExerc(wi.L,wi.d,Date.now()%97+1);return}
   if(d.wb!==undefined){const al=$('#ansline');if(b.closest('#ansline')){const o=document.querySelector(`.bank [data-wb="${d.wb}"]`);o&&o.classList.remove('used');b.remove()}else if(!b.classList.contains('used')){b.classList.add('used');al.appendChild(b.cloneNode(true))}return}
   if(d.exexp){explainEx();return}
+  if(d.pl!==undefined||d.pr!==undefined){pairTap(b);return}
   if(d.node){openNode(d.node);return}
   if(false){if(d.node==='shadow')actShadowDay();else if(d.node==='musica')actMusica();else if(d.node==='fala')actFala();else if(d.node==='revisao'){dueList().length?actCards():toast('Nada vencido hoje','Revisão em dia!')}else if(d.node==='licao'){const Ld=LESSONS.find(x=>P().lessonDone[x.id]===today());actLesson(Ld||curLesson())}else if(d.node==='abc')actAbc();else if(d.lesson)actQuick(LESSONS.find(x=>x.id===d.lesson));return}
   if(d.extra){d.extra==='abc'?actAbc():actLesson();return}
