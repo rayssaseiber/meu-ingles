@@ -83,6 +83,7 @@ button.big3{font-size:20px;min-height:58px}
 @media(max-width:420px){.mbox{width:120px}.mbox .masc{width:52px;height:52px}.bub{font-size:12px}}
 
 .pairs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.pairs>div{display:flex;flex-direction:column;gap:10px}.pchip{min-height:56px;font-weight:700;font-size:16px;line-height:1.2}.pchip.sel{border-color:var(--pkd);background:var(--pk2)}.pchip.good{border-color:var(--ok);background:light-dark(#d9f5e2,#1f3a2a);opacity:.6}.pchip.badc{border-color:var(--bad);background:light-dark(#ffe1e6,#3d1f25)}
+.sitebtn{display:block;text-align:center;font-weight:800;text-decoration:none;border:2px solid var(--line);border-bottom-width:4px;border-radius:16px;padding:12px;margin:10px 0;color:var(--pkd)}
 .donebox{text-align:center;padding:10px 0 20px}
 /* abas */
 nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:2px solid var(--line);display:grid;grid-template-columns:repeat(3,1fr);padding-bottom:env(safe-area-inset-bottom);z-index:5}
@@ -714,9 +715,12 @@ function cardStep(c,fromErr){if(!c)return {html:()=>'<p>Cartão removido.</p>'};
     <div id="gbtn" class="hide"><p class="mute small" style="text-align:center">Você lembrou?</p><div class="row" style="justify-content:center"><button data-grade="0" data-id="${c.id}" ${fromErr?'data-fromerr="1"':''}>Não</button><button data-grade="1" data-id="${c.id}" ${fromErr?'data-fromerr="1"':''}>Mais ou menos</button><button class="ok" data-grade="2" data-id="${c.id}" ${fromErr?'data-fromerr="1"':''}>Sim</button></div></div>
     <button class="p" id="showAns" style="width:100%;margin-top:14px">Mostrar</button>`}
 }
+function abcSite(t){const B='https://www.abcfluent.com/aulas/nivel-0-ingles-para-iniciantes/licoes/';const m=t.match(/^Aula (\d+)/),q=t.match(/^Quiz (\d)/);let u='';
+  if(m){const n=+m[1],p=n<=5?1:2;u=B+`nivel-0-parte-${p}/topicos/aula-${n}-nivel-0/`;return `<a class="sitebtn" href="${u}" target="_blank" rel="noopener">Abrir no site: apostila e vídeo</a><a class="sitebtn" href="${B}nivel-0-parte-${p}/topicos/flashcards-aula-${n}-nivel-0/" target="_blank" rel="noopener">Flashcards e mini quiz da aula ${n}</a>`}
+  if(q)return `<a class="sitebtn" href="${B}nivel-0-parte-${q[1]}/topicos/nivel-0-quiz-${q[1]}/" target="_blank" rel="noopener">Fazer o Quiz ${q[1]} no site</a>`;return ''}
 function actAbc(){
   const v=nextAbc();if(!v)return;
-  openAct([{next:'Terminei a aula',html:()=>`<div class="kicker">AULA ABC FLUENT</div><h2>${esc(v.t)}</h2><div class="ytwrap"><div id="ytbox"></div></div><div class="tip">Assista e repita em voz alta tudo o que o professor pedir. Pode pausar quando quiser.</div>`,after:()=>mountYt(v.id,null,null)}],
+  openAct([{next:'Terminei a aula',html:()=>`<div class="kicker">AULA ABC FLUENT</div><h2>${esc(v.t)}</h2><div class="ytwrap"><div id="ytbox"></div></div><div class="tip">Assista e repita em voz alta tudo o que o professor pedir. Pode pausar quando quiser.</div>${abcSite(v.t)}`,after:()=>mountYt(v.id,null,null)}],
    ()=>{P().abc[v.id]=today();dayDoc().abc=true;addXp(15);save();endScreen('Aula concluída!',15,'Amanhã aparece a próxima.')});
 }
 function chunkHtml(M){return M.chunks.map(c=>`<div class="card" style="margin:10px 0"><b style="font-size:20px">${esc(c[0])}</b><div style="color:var(--pkd);font-weight:700">${esc(c[1])}</div><i class="mute">"${esc(c[2])}"</i><div class="row" style="margin-top:8px">${sayBtns(c[2])}</div></div>`).join('')}
