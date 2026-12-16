@@ -719,9 +719,17 @@ function abcSite(t){const B='https://www.abcfluent.com/aulas/nivel-0-ingles-para
   if(m){const n=+m[1],p=n<=5?1:2;u=B+`nivel-0-parte-${p}/topicos/aula-${n}-nivel-0/`;return `<a class="sitebtn" href="${u}" target="_blank" rel="noopener">Abrir no site: apostila e vídeo</a><a class="sitebtn" href="${B}nivel-0-parte-${p}/topicos/flashcards-aula-${n}-nivel-0/" target="_blank" rel="noopener">Flashcards e mini quiz da aula ${n}</a>`}
   if(q)return `<a class="sitebtn" href="${B}nivel-0-parte-${q[1]}/topicos/nivel-0-quiz-${q[1]}/" target="_blank" rel="noopener">Fazer o Quiz ${q[1]} no site</a>`;return ''}
 function actAbc(){
-  const v=nextAbc();if(!v)return;
-  openAct([{next:'Terminei a aula',html:()=>`<div class="kicker">AULA ABC FLUENT</div><h2>${esc(v.t)}</h2><div class="ytwrap"><div id="ytbox"></div></div><div class="tip">Assista e repita em voz alta tudo o que o professor pedir. Pode pausar quando quiser.</div>${abcSite(v.t)}`,after:()=>mountYt(v.id,null,null)}],
-   ()=>{P().abc[v.id]=today();dayDoc().abc=true;addXp(15);save();endScreen('Aula concluída!',15,'Amanhã aparece a próxima.')});
+  const v=nextAbc();if(!v)return;const m=v.t.match(/^Aula (\d+)/),n=m?+m[1]:0,p=n<=5?1:2,B='https://www.abcfluent.com/aulas/nivel-0-ingles-para-iniciantes/licoes/';
+  const site=n?`${B}nivel-0-parte-${p}/topicos/aula-${n}-nivel-0/`:'';const K=`<div class="kicker">ABC FLUENT · ${esc(v.t.toUpperCase())}</div>`;
+  const steps=[{html:()=>`${K}<h2>1. Assista a lição</h2><div class="ytwrap"><div id="ytbox"></div></div><div class="tip">Assista e repita em voz alta tudo o que a professora pedir. Pode pausar quando quiser.</div>`,after:()=>mountYt(v.id,null,null)}];
+  if(n){
+    steps.push({html:()=>`${K}<h2>2. Apostila e áudio</h2><p class="mute">Na página da aula no site tem a apostila (vocabulário e pronúncia escrita) e o áudio da aula para ouvir onde quiser.</p><a class="sitebtn" href="${site}" target="_blank" rel="noopener">Abrir a aula no site</a><div class="tip">Leia a apostila ouvindo o áudio. Depois volte aqui e toque em Continuar.</div>`});
+    steps.push({html:()=>`${K}<h2>3. Treine a pronúncia</h2><p class="mute">No site tem o treino com o microfone (funciona no Google Chrome). Fale cada palavra até ficar verde.</p><a class="sitebtn" href="${site}" target="_blank" rel="noopener">Treinar pronúncia no site</a>`});
+    steps.push({html:()=>`${K}<h2>4. Cante a musiquinha</h2><p class="mute">As musiquinhas do Nível 0 fixam as frases da aula. Cante junto 2 vezes.</p><div class="ytwrap"><div id="ytbox"></div></div><a class="sitebtn" href="https://open.spotify.com/search/${encodeURIComponent('ABCFluent Musiquinhas do Nível 0')}" target="_blank" rel="noopener">Abrir o álbum no Spotify</a>`,after:()=>mountYt('w97alP1Mtfs',null,null)});
+    steps.push({html:()=>`${K}<h2>5. Flashcards e mini quiz</h2><p class="mute">Revise as palavras da aula e faça o mini quiz.</p><a class="sitebtn" href="${B}nivel-0-parte-${p}/topicos/flashcards-aula-${n}-nivel-0/" target="_blank" rel="noopener">Flashcards e mini quiz da aula ${n}</a>`});
+  } else {const q=v.t.match(/^Quiz (\d)/);if(q)steps.push({html:()=>`${K}<h2>2. Faça o quiz no site</h2><a class="sitebtn" href="${B}nivel-0-parte-${q[1]}/topicos/nivel-0-quiz-${q[1]}/" target="_blank" rel="noopener">Abrir o Quiz ${q[1]}</a>`})}
+  steps[steps.length-1].next='Terminei a aula';
+  openAct(steps,()=>{P().abc[v.id]=today();dayDoc().abc=true;addXp(15);save();endScreen('Aula concluída!',15,'Amanhã aparece a próxima.')});
 }
 function chunkHtml(M){return M.chunks.map(c=>`<div class="card" style="margin:10px 0"><b style="font-size:20px">${esc(c[0])}</b><div style="color:var(--pkd);font-weight:700">${esc(c[1])}</div><i class="mute">"${esc(c[2])}"</i><div class="row" style="margin-top:8px">${sayBtns(c[2])}</div></div>`).join('')}
 function linkHtml(M){return M.links.map(c=>`<div class="card" style="margin:10px 0"><b style="font-size:20px">${esc(c[0])} → <span style="color:var(--pkd)">${esc(c[1])}</span></b><div class="mute">${esc(c[2])}</div><div class="row" style="margin-top:8px">${sayBtns(c[0])}</div></div>`).join('')}
